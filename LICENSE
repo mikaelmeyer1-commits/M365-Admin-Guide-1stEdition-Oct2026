@@ -1,0 +1,52 @@
+# Microsoft 365 Administration — The Complete Study Guide
+# First Edition (October 2026)
+#
+# Copyright © 2026 Mikaël Meyer, MSc. All rights reserved.
+#
+# This book and its companion materials are protected under the Copyright Act
+# of Canada (R.S.C., 1985, c. C-42). No part of the book's content may be
+# reproduced, stored in a retrieval system, or transmitted in any form or by
+# any means — electronic, mechanical, photocopying, recording, or otherwise —
+# without the prior written permission of the copyright holder, except for
+# brief quotations in a review and except for uses permitted under the fair
+# dealing provisions of the Copyright Act (sections 29 to 29.2), such as
+# research, private study, education, criticism, review, or news reporting,
+# provided the source and the author's name are acknowledged. The author's
+# moral rights in this work, including the right of integrity and the right to
+# be associated with the work, are asserted.
+
+TERMS FOR THIS REPOSITORY
+
+The files in this repository are companion materials provided for readers and
+purchasers of "Microsoft 365 Administration — The Complete Study Guide"
+(First Edition, October 2026) by Mikaël Meyer, MSc.
+
+- You may read, download, and use these materials for your own study and
+  professional reference.
+- You may not redistribute the book's content — including the labs, questions,
+  scenarios, and explanatory text in this repository — in whole or in part,
+  whether for free or for a fee, without the prior written permission of the
+  copyright holder.
+- PowerShell snippets in this repository may be used in your own Microsoft 365
+  tenant. They are provided "as is", without warranty of any kind, express or
+  implied. Product behavior, defaults, and limits change over time; Microsoft's
+  official documentation prevails over any statement here. Test every procedure
+  in a non-production tenant first. The author accepts no liability for actions
+  taken in production environments based on this material.
+
+TRADEMARKS
+
+Microsoft, Microsoft 365, Microsoft Entra, Microsoft Defender, Microsoft
+Purview, Microsoft Intune, Microsoft Teams, Exchange Online, SharePoint,
+OneDrive, Windows, Azure, and PowerShell are trademarks of the Microsoft group
+of companies. All other trademarks mentioned are the property of their
+respective owners. Product names, portal names, and command names are used for
+identification and instructional purposes only.
+
+NO AFFILIATION
+
+This is an independent study guide and companion repository. It is not
+affiliated with, sponsored by, endorsed by, or approved by Microsoft
+Corporation. Certification names, including Exam MS-102 and Microsoft 365
+Certified: Administrator Expert, are referenced solely to identify the
+credential the book prepares you for.
