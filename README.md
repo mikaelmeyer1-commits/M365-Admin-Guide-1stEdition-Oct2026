@@ -17,7 +17,7 @@ The book prepares you for **Exam MS-102: Microsoft 365 Administrator** and the *
 
 - **17 in-depth chapters** — 696 pages in the paperback edition, 504 pages in the hardcover edition
 - **19 diagrams** that make the architecture and the flows click
-- **A hands-on lab in every chapter**, with exercises and explained answers
+- **A hands-on lab in every chapter except the exam-strategy chapter (Chapter 15)**, which teaches the study and verification method instead — with exercises and explained answers
 - **160 review questions** with fully explained answer keys
 - **2 full mock exams (100 questions)**, including case-study and build-list items
 - **A seven-week study plan** that takes you from Chapter 1 to exam day
@@ -25,7 +25,7 @@ The book prepares you for **Exam MS-102: Microsoft 365 Administrator** and the *
 
 ### A note on the exam
 
-Microsoft retires **Exam MS-102 on November 30, 2026**. The administration skills in this book remain the daily work of Microsoft 365 administrators, and the final chapters map your path forward — including Microsoft's newer **AB-650** exam (beta), *Administering Microsoft 365 and AI Services*, tied to the Microsoft 365 Certified: Microsoft 365 and AI Services Administrator Associate (beta) certification. AB-650 is a relevant current pathway, not an identical replacement for MS-102 — and this book is candid about that distinction, including a disclosed discrepancy between the domain weightings shown on Microsoft's own study-guide page and exam-details page for the April 28, 2026 outline update. Check both official pages when you plan your preparation.
+Microsoft retires **Exam MS-102 on November 30, 2026**. The administration skills in this book remain the daily work of Microsoft 365 administrators, and the final chapters map your path forward — including Microsoft's newer **AB-650** exam, *Administering Microsoft 365 and AI Services*, tied to the Microsoft 365 Certified: Microsoft 365 and AI Services Administrator Associate certification (the exam left beta and became generally available in the autumn of 2026 — see `errata.md`). AB-650 is a relevant current pathway, not an identical replacement for MS-102 — and this book is candid about that distinction, including a disclosed discrepancy between the domain weightings shown on Microsoft's own study-guide page and exam-details page for the April 28, 2026 outline update. Check both official pages when you plan your preparation.
 
 ## What's in this repository
 

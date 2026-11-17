@@ -228,7 +228,7 @@ D. Copilot only surfaces content the user can already access — the HR site was
 **30.** A colleague says: "MS-102 is retiring, but AB-650 is its replacement, so I'll just book that instead — it's the same exam." Which correction is accurate?
 
 A. They're right; AB-650 is MS-102 under a new code
-B. AB-650 (Administering Microsoft 365 and AI Services) is an official exam **in beta**, tied to an Associate-level (beta) certification for Microsoft 365 and AI services administration — a relevant pathway, but not an identical replacement for MS-102 or the Administrator Expert credential
+B. AB-650 (Administering Microsoft 365 and AI Services) is an official, generally available exam, tied to an Associate-level certification for Microsoft 365 and AI services administration — a relevant pathway, but not an identical replacement for MS-102 or the Administrator Expert credential
 C. AB-650 is a fundamentals exam for end users
 D. MS-102 is not retiring; the date was postponed
 
@@ -238,7 +238,7 @@ D. MS-102 is not retiring; the date was postponed
 
 ## Domain 1 — Tenant and Entra Identity
 
-**1. D.** The `memberOf` operator is a preview feature whose public preview is ending; after November 3, 2026, dynamic groups, dynamic administrative units, and entitlement-management policies that use it stop updating and stay in their last known state (Message Center MC1448379). Nothing is deleted or auto-converted — which is exactly why it's dangerous: membership silently goes stale.
+**1. D.** The `memberOf` operator was a preview feature whose public preview ended on November 3, 2026; since that date, dynamic groups, dynamic administrative units, and entitlement-management policies that use it no longer update and stay in their last known state, with auto-assignment policies quarantined until the operator is removed (Message Center MC1448379). Nothing is deleted or auto-converted — which is exactly why it's dangerous: membership silently goes stale.
 
 **2. C.** `Set-MgUserLicense` with `-AddLicenses` / `-RemoveLicenses` is the Graph SDK cmdlet. The MSOnline cmdlet (A) is retired, and (B) and (D) are plausible-sounding cmdlet names that do not exist — inventing cmdlet names is a classic exam trap and a real-world copy-paste hazard.
 
@@ -308,4 +308,4 @@ D. MS-102 is not retiring; the date was postponed
 
 **29. D.** Copilot grounds its answers in content the signed-in user already has permission to reach; it does not break the permission model. An answer like this is an oversharing discovery: audit the site's sharing (Anyone links, "Everyone except external users"), remediate the permissions, and use Restricted Content Discovery to hide the site from Copilot while you fix it.
 
-**30. B.** AB-650 is an official Microsoft exam in **beta**, tied to the Microsoft 365 Certified: Microsoft 365 and AI Services Administrator Associate (beta) certification. It covers tenant and workload administration, governance and security, and administering AI services — a relevant current pathway, but it is not MS-102 renamed, and it does not replace the Administrator Expert credential.
+**30. B.** AB-650 is an official Microsoft exam — it left beta and is now generally available — tied to the Microsoft 365 Certified: Microsoft 365 and AI Services Administrator Associate certification. It covers tenant and workload administration, governance and security, and administering AI services — a relevant current pathway, but it is not MS-102 renamed, and it does not replace the Administrator Expert credential.

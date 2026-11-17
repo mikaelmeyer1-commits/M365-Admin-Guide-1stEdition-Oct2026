@@ -24,7 +24,7 @@
 
 ### Part 4 — DSPM for AI and adoption
 
-- [ ] Open **Purview → Solutions → DSPM for AI**; run or review the latest weekly assessment: which of the top assessed sites are overshared?
+- [ ] Open **Purview → Solutions → DSPM for AI** (labelled **DSPM for AI (classic)** in the current portal); run or review the latest weekly assessment: which of the top assessed sites are overshared?
 - [ ] Enable the one-click DLP policy *"DSPM for AI: Detect sensitive info added to AI sites"* in audit mode; in **Activity explorer**, filter to AI interactions and inspect one prompt/response pair
 - [ ] Open **Reports → Usage → Microsoft Copilot** and export active-user counts to CSV
 

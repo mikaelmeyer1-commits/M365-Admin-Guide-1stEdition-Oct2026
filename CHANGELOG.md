@@ -39,3 +39,16 @@ Before publication, this book was audited in multiple passes: checkable claims w
 | Microsoft 365 Backup: USD $0.15/GB/month, restores included, 10-minute Exchange restore points, one-year retention | Microsoft Learn — Microsoft 365 Backup documentation | October 19, 2026 |
 
 **Standing caution:** Microsoft 365 changes weekly. Defaults, portal layouts, and even exam outlines above were accurate against Microsoft documentation at the time of the audit (October 2026). Before applying any procedure in production, re-verify it in Microsoft Learn and prove it in a test tenant.
+
+## Update — November 16, 2026 (seventh audit pass)
+
+A seventh pass re-verified the facts below against Microsoft Learn on November 16, 2026. The October rows above are kept for history; where a November finding supersedes one, it says so.
+
+| Fact (as verified November 16, 2026) | Source | Date |
+|---|---|---|
+| AB-650 is **no longer a beta exam**: the exam and certification pages carry no "(beta)" label, and the official study guide publishes the outline — tenants and workloads 20–25%, governance and security 40–45%, AI services 35–40%, passing score 700. (Supersedes the October 20, 2026 AB-650 row.) | Microsoft Learn — Exam AB-650 page and AB-650 study guide | November 16, 2026 |
+| The `memberOf` public preview **ended on November 3, 2026**: objects using it no longer update, membership stays at its last known state, and entitlement-management auto-assignment policies are quarantined until the operator is removed. (Supersedes the October 20, 2026 `memberOf` row's tense.) | Microsoft Learn — Microsoft Entra dynamic membership rules / entitlement management | November 16, 2026 |
+| Semi-Annual Enterprise Channel changed in July 2026: monthly releases and monthly feature updates; a feature release is supported 1 month with a 2-month rollback period (effective 3-month window). (Supersedes the October 20, 2026 update-channels row.) | Microsoft Learn — Microsoft 365 Apps update channels documentation | November 16, 2026 |
+| Microsoft 365 Backup recovery windows are configurable per policy — Exchange: 3 months / 6 months / 1 year / 2 years; SharePoint and OneDrive: 3 months / 6 months / 1–10 whole years — defaulting to 1 year for existing policies. Price, included restores, and 10-minute Exchange restore points unchanged. (Supersedes the "one-year retention" wording of the October 19, 2026 Backup row.) | Microsoft Learn — Microsoft 365 Backup overview | November 16, 2026 |
+| The original Purview DSPM for AI experience is now labelled **DSPM for AI (classic)** in Microsoft's documentation, alongside a newer Data Security Posture Management experience; one-click policy names are unchanged. | Microsoft Learn — Microsoft Purview DSPM documentation | November 16, 2026 |
+| MS-102 retirement (November 30, 2026, 11:59 PM CST), the study-guide weightings (25–30 / 25–30 / 30–35 / 10–15), and the disclosed divergence with the exam-details page were re-verified unchanged; no November 2026 skills update touched MS-102. AB-900 remains as of October 14, 2026. | Microsoft Learn — Exam MS-102 page, MS-102 and AB-900 study guides | November 16, 2026 |
