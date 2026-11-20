@@ -120,7 +120,7 @@ Get-MgSubscribedSku | Select-Object SkuPartNumber, ConsumedUnits, @{ n = "Total"
 Get-MgUserLicenseDetail -UserId "adele@contoso.com"
 
 # Assign a license (usage location required)
-Set-MgUserLicense -UserId "adele@contoso.com" -AddLicenses @{ SkuId = "<skuId>" } -RemoveLicenses @()
+Set-MgUserLicense -UserId "adele@contoso.com" -AddLicenses @(@{ SkuId = "<skuId>" }) -RemoveLicenses @()
 
 # Set a user's usage location first
 Update-MgUser -UserId "adele@contoso.com" -UsageLocation "CA"

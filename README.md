@@ -32,8 +32,8 @@ Microsoft retires **Exam MS-102 on November 30, 2026**. The administration skill
 | Path | What it is |
 |---|---|
 | `README.md` | This page |
-| `errata.md` | Errata and confirmed-current notes, versioned per format and printing |
-| `CHANGELOG.md` | Facts verified against Microsoft Learn as of October 2026 |
+| `errata.md` | Errata and confirmed-current notes, kept current as Microsoft changes land |
+| `CHANGELOG.md` | Facts verified against Microsoft Learn as of November 2026 |
 | `powershell/appendix-a.ps1` | The full Appendix A PowerShell reference as a commented, runnable script |
 | `labs/ch01-lab.md` … `labs/ch17-lab.md` | Each chapter's hands-on lab, reformatted as a checklist you can tick off as you go |
 | `practice-questions.md` | 30 brand-new practice questions (not in the book), with an explained answer key |

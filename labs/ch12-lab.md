@@ -50,7 +50,7 @@ New-CaseHoldRule -Name "Hold-Falcon-Rule" -Policy "Hold-Falcon"
 
 - [ ] In the case, go to **Searches → New search**
 - [ ] Select the custodian's mailbox (or create a standalone search in the eDiscovery solution and pick the same locations)
-- [ ] Enter the KQL query: `(sent>=2025-01-01 AND sent<=2025-12-31) AND "Project Falcon"`
+- [ ] Enter the KeyQL query: `(sent>=2025-01-01 AND sent<=2025-12-31) AND "Project Falcon"`
 - [ ] Run the search and review the **estimate**: item count and total size; refine the query if the estimate is far larger than expected
 - [ ] Select **Export results**; choose to export original items with a report (include the results CSV and a summary report), and select a single PST if requested by counsel
 - [ ] Export the results directly from the case in the browser (the classic eDiscovery Export tool and its export key were retired with the classic experiences — exports now download from the unified experience) and store the export in your matter folder; record the search statistics for the case file

@@ -238,7 +238,7 @@ D. MS-102 is not retiring; the date was postponed
 
 ## Domain 1 — Tenant and Entra Identity
 
-**1. D.** The `memberOf` operator was a preview feature whose public preview ended on November 3, 2026; since that date, dynamic groups, dynamic administrative units, and entitlement-management policies that use it no longer update and stay in their last known state, with auto-assignment policies quarantined until the operator is removed (Message Center MC1448379). Nothing is deleted or auto-converted — which is exactly why it's dangerous: membership silently goes stale.
+**1. D.** The `memberOf` operator was a preview feature whose public preview ended on November 3, 2026; since that date, dynamic groups, dynamic administrative units, and entitlement-management policies that use it no longer update and stay in their last known state, with auto-assignment policies quarantined until the operator is removed (Message Center MC1448379). Nothing is deleted or auto-converted — which is exactly why it's dangerous: membership silently goes stale. For dynamic groups and administrative units, MemberOf Next (preview) is now the documented migration path — same rule syntax, twice-daily processing, Entra ID Governance with Standard priority; entitlement policies still need the operator removed.
 
 **2. C.** `Set-MgUserLicense` with `-AddLicenses` / `-RemoveLicenses` is the Graph SDK cmdlet. The MSOnline cmdlet (A) is retired, and (B) and (D) are plausible-sounding cmdlet names that do not exist — inventing cmdlet names is a classic exam trap and a real-world copy-paste hazard.
 
