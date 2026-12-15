@@ -67,5 +67,7 @@ Before publication, this book was audited in multiple passes against Microsoft's
 | Managed Environments: all active usage needs premium coverage (per-user license or per-app/per-flow capacity; per-app pay-as-you-go covers apps only); unlicensed users blocked from February 2027 | Microsoft Learn, managed-environment licensing | December 14, 2026 |
 | Cowork access is granted and governed by usage-based-billing spending policies (Copilot > Cost Management > Configuration) | Microsoft Learn, usage-based billing | December 14, 2026 |
 
+| AB-650 expansion: Chapter 16 now covers Copilot Search, connectors, third-party AI providers, tenant Copilot settings, agent registry operations, and AI cost/usage monitoring; AB-650-weighted mock exam added | Microsoft Learn AB-650 study guide, verified December 14, 2026 | December 14, 2026 |
+
 **Standing caution:** Microsoft 365 changes weekly. Defaults, portal layouts, and even exam outlines above were accurate against Microsoft documentation at the time of the audit (most recently re-checked December 14, 2026). Before applying any procedure in production, re-verify it in Microsoft Learn and prove it in a test tenant.
 

@@ -19,7 +19,7 @@ The book is a complete Microsoft 365 administration guide built around the skill
 - **19 diagrams** that make the architecture and the flows click
 - **A hands-on lab in every chapter except the exam-strategy chapter (Chapter 15)**, which teaches the study and verification method instead — with exercises and explained answers
 - **160 review questions** with fully explained answer keys
-- **2 full mock exams (100 questions)**, including case-study and build-list items
+- **3 full mock exams (150 questions)**: two MS-102-style administration mocks plus an **AB-650 mock** weighted to the current exam domains (also in `mock-exam-ab650.md` here)
 - **A seven-week study plan** that takes you from Chapter 1 to exam day
 - **A PowerShell quick reference** (Appendix A), a full glossary, and a **1,149-entry index**
 
