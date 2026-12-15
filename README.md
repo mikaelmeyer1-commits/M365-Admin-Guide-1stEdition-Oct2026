@@ -11,7 +11,7 @@ Welcome to the online companion for *Microsoft 365 Administration — The Comple
 
 Administering Microsoft 365 means holding together a whole family of services — identity, mail, files, meetings, devices, security, and compliance — that share one administrative fabric. This guide was written to teach that job the way it is actually done: concepts first, then procedures in both the admin portals and PowerShell, then practice until the skills stick.
 
-The book prepares you for **Exam MS-102: Microsoft 365 Administrator** and the *Microsoft 365 Certified: Administrator Expert* credential — and it is built to stay useful after exam day, as a desk reference for the tenant, Entra identity, Defender XDR, Purview, Intune, Copilot, and Power Platform work you will do every week.
+The book is a complete Microsoft 365 administration guide built around the skill domains of the retired **Exam MS-102** (retired November 30, 2026), mapped to the current **Exam AB-650: Administering Microsoft 365 and AI Services** pathway — and it is built to stay useful after exam day, as a desk reference for the tenant, Entra identity, Defender XDR, Purview, Intune, Copilot, and Power Platform work you will do every week.
 
 ### What's inside
 
