@@ -65,7 +65,7 @@ Get-MgUser -All -Property DisplayName, UserPrincipalName
 Get-MgUser -UserId "adele@contoso.com"
 
 # Create a user
-New-MgUser -DisplayName "Adele Vance" -UserPrincipalName "adele@contoso.com" -MailNickname "adele" -AccountEnabled -PasswordProfile @{ Password = "<strong-password>"; ForceChangePasswordNextSignIn = $true }
+New-MgUser -DisplayName "Adele Vance" -UserPrincipalName "adele@contoso.com" -MailNickname "adele" -AccountEnabled $true -PasswordProfile @{ Password = "<strong-password>"; ForceChangePasswordNextSignIn = $true }
 
 # Disable an account
 Update-MgUser -UserId "adele@contoso.com" -AccountEnabled:$false
@@ -95,7 +95,7 @@ Get-MgUserAuthenticationMethod -UserId "adele@contoso.com"
 Get-MgGroup -All -Property DisplayName, GroupTypes, SecurityEnabled
 
 # Create a security group
-New-MgGroup -DisplayName "Finance" -MailEnabled:$false -SecurityEnabled -MailNickname "finance"
+New-MgGroup -DisplayName "Finance" -MailEnabled:$false -SecurityEnabled $true -MailNickname "finance"
 
 # Add a member (replace the placeholder IDs with real object IDs)
 New-MgGroupMember -GroupId "<groupId>" -DirectoryObjectId "<userId>"
@@ -104,7 +104,7 @@ New-MgGroupMember -GroupId "<groupId>" -DirectoryObjectId "<userId>"
 Get-MgGroupMember -GroupId "<groupId>" -All
 
 # Create a Microsoft 365 group
-New-MgGroup -DisplayName "Project Falcon" -MailEnabled -SecurityEnabled:$false -MailNickname "projectfalcon" -GroupTypes @("Unified")
+New-MgGroup -DisplayName "Project Falcon" -MailEnabled $true -SecurityEnabled:$false -MailNickname "projectfalcon" -GroupTypes @("Unified")
 
 # Assign a group owner
 New-MgGroupOwnerByRef -GroupId "<groupId>" -BodyParameter @{ "@odata.id" = "https://graph.microsoft.com/v1.0/users/<userId>" }

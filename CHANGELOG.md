@@ -62,5 +62,7 @@ Before publication, this book was audited in multiple passes against Microsoft's
 | Cross-tenant mailbox migration requires a per-user, one-time Cross-Tenant User Data Migration license (assignable on source or target, also covers OneDrive); mailboxes on any hold are blocked and only user-visible content moves | Microsoft Learn — Cross-tenant mailbox migration | December 14, 2026 |
 | Microsoft Sentinel is generally available in the Microsoft Defender portal alongside Defender XDR (unified incidents and advanced hunting); the Azure portal experience is supported only until March 31, 2027 | Microsoft Learn — Microsoft Sentinel in the Microsoft Defender portal | December 14, 2026 |
 
+| Microsoft 365 E7 (generally available May 1, 2026) bundles E5 + Microsoft 365 Copilot + Microsoft Entra Suite + Agent 365 in one per-user license, listed at USD $99/user/month on an annual commitment | Microsoft E7 announcement and licensing pages | December 14, 2026 |
+
 **Standing caution:** Microsoft 365 changes weekly. Defaults, portal layouts, and even exam outlines above were accurate against Microsoft documentation at the time of the audit (most recently re-checked December 14, 2026). Before applying any procedure in production, re-verify it in Microsoft Learn and prove it in a test tenant.
 
