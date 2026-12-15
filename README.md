@@ -25,14 +25,14 @@ The book prepares you for **Exam MS-102: Microsoft 365 Administrator** and the *
 
 ### A note on the exam
 
-Microsoft retired **Exam MS-102 on November 30, 2026**. The administration skills in this book remain the daily work of Microsoft 365 administrators, and the final chapters map your path forward — including Microsoft's newer **AB-650** exam, *Administering Microsoft 365 and AI Services*, tied to the Microsoft 365 Certified: Microsoft 365 and AI Services Administrator Associate certification (the exam left beta and became generally available in the autumn of 2026 — see `errata.md`). AB-650 is a relevant current pathway, not an identical replacement for MS-102 — and this book is candid about that distinction, including a disclosed discrepancy between the domain weightings shown on Microsoft's own study-guide page and exam-details page for the April 28, 2026 outline update. Check both official pages when you plan your preparation.
+Microsoft retired **Exam MS-102 on November 30, 2026**. The administration skills in this book remain the daily work of Microsoft 365 administrators, and the final chapters map your path forward — including Microsoft's newer **AB-650** exam, *Administering Microsoft 365 and AI Services*, tied to the Microsoft 365 Certified: Microsoft 365 and AI Services Administrator Associate certification (the exam left beta and became generally available in the autumn of 2026 — see `CHANGELOG.md`). AB-650 is a relevant current pathway, not an identical replacement for MS-102 — and this book is candid about that distinction, including a disclosed discrepancy between the domain weightings shown on Microsoft's own study-guide page and exam-details page for the April 28, 2026 outline update. Check both official pages when you plan your preparation.
 
 ## What's in this repository
 
 | Path | What it is |
 |---|---|
 | `README.md` | This page |
-| `errata.md` | Errata and confirmed-current notes, kept current as Microsoft changes land |
+| `errata.md` | Errata — empty until publication; corrections to the published edition will be listed here |
 | `CHANGELOG.md` | Facts verified against Microsoft Learn as of December 14, 2026 |
 | `powershell/appendix-a.ps1` | The full Appendix A PowerShell reference as a commented, runnable script |
 | `labs/ch01-lab.md` … `labs/ch17-lab.md` | Each chapter's hands-on lab, reformatted as a checklist you can tick off as you go |
@@ -45,7 +45,7 @@ Microsoft retired **Exam MS-102 on November 30, 2026**. The administration skill
 - **Studying chapter by chapter?** Open the matching file in `labs/` and work the checklist in a trial or developer tenant — never in production. Several procedures in the book (Conditional Access, DLP, retention) can lock users out or delete data if misapplied.
 - **Need a command fast?** Search `powershell/appendix-a.ps1`. It keeps the book's exact cmdlets and parameters, organized by the appendix's own sections. Review every command before you run it, and test in a lab tenant first.
 - **Testing yourself?** The questions in `practice-questions.md` are new — they are not the book's 160 review questions or the mock exams — and the answers sit at the end of the file so you can attempt them honestly first.
-- **Found something out of date?** Microsoft 365 changes weekly. Check `errata.md` and `CHANGELOG.md` before you rely on a default value, a limit, or a portal path — and treat Microsoft Learn as the final authority, exactly as the book teaches.
+- **Found something out of date?** Microsoft 365 changes weekly. Check `CHANGELOG.md` (and `errata.md` once the book is published) before you rely on a default value, a limit, or a portal path — and treat Microsoft Learn as the final authority, exactly as the book teaches.
 
 ## About the author
 
