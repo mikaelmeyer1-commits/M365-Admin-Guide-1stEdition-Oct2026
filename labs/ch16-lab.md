@@ -28,6 +28,15 @@
 - [ ] Enable the one-click DLP policy *"DSPM for AI: Detect sensitive info added to AI sites"* in audit mode; in **Activity explorer**, filter to AI interactions and inspect one prompt/response pair
 - [ ] Open **Reports → Usage → Microsoft Copilot** and export active-user counts to CSV
 
+### Part 5 — AB-650 combined scenario: governed AI rollout
+
+- [ ] **Readiness:** apply Restricted Content Discovery to one overshared test site; confirm as the test user that Copilot and Copilot Search no longer surface its content
+- [ ] **Tenant settings:** in **Copilot > Settings**, set self-service purchases to *Allow trials only*, turn on the AI disclaimer (Bold, with a policy URL); verify it in Word and its absence in SharePoint
+- [ ] **Connector or provider:** scope one connector (**Copilot > Connectors > Gallery**) or third-party AI provider to your test group only; confirm an out-of-scope test user cannot reach it
+- [ ] **Agent governance:** review one pending registry request end to end (publish or reject with a written reason); block and unblock a test agent and confirm the user-visible effect
+- [ ] **Cost gate:** create a Cowork spending policy scoped to the test group with monthly and per-user limits and yourself as alert recipient; remove the test user and confirm Cowork access is revoked
+- [ ] **Measure:** export the Copilot usage report, check Cost Management consumption, read Service health for AI services; write three lines — adoption, spend, health
+
 ### Clean up
 
-- [ ] Return agent access to its original scope, remove Restricted Content Discovery from the test site, and disable the DSPM one-click policy (or leave it in audit mode as a standing monitor — note your choice and why)
+- [ ] Return agent access to its original scope, remove Restricted Content Discovery from the test site, delete the Part 5 spending policy, restore tenant settings you changed, and disable the DSPM one-click policy (or leave it in audit mode as a standing monitor — note your choice and why)

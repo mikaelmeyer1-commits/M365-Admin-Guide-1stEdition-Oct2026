@@ -12,7 +12,7 @@ Changes that merely overtake the book after publication — a default that moved
 
 Once the book is published, if you believe you have found an error, please open an issue in this repository with:
 
-- your **format** — Kindle, Paperback (696 pages), or Hardcover (504 pages);
+- your **format** — Kindle, Paperback, or Hardcover;
 - the **chapter and section** (and page, for print formats);
 - what the book says, and a link to the official Microsoft page if you have one.
 

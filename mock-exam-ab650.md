@@ -38,7 +38,7 @@ C. The Message center preferences, subscribing the pilot group to early feature 
 
 D. Release preferences in the organization profile: Standard release for the organization, with the pilot users enrolled in Frontier
 
-**4.** Your organization wants 400 warehouse employees to receive Microsoft 365 F3 licenses automatically when their accounts join a specific Microsoft Entra security group, and to lose the licenses automatically when they leave it. What should you configure?
+**4.** A retail chain hires 250 seasonal frontline associates each spring and releases them each autumn. HR maintains a security group of current associates, and IT wants Microsoft 365 F3 licenses to follow group membership automatically — granted on join, removed on leave. What should you configure?
 
 A. A dynamic membership rule that assigns licenses directly to each user object based on department
 
@@ -344,7 +344,7 @@ A. It is the recommended permanent control and now supports 1,000 sites
 
 B. It was renamed Restricted Content Discovery and existing lists migrated automatically
 
-C. It is being retired in favor of Restricted Content Discovery: new enablement blocked since July 31, 2026, full retirement January 31, 2027
+C. It is being retired in favor of Restricted Content Discovery: new enablement blocked since July 31, 2026, full retirement announced for January 31, 2027
 
 D. It now also governs Teams chat and email grounding by default
 
@@ -378,7 +378,7 @@ C. Removing all users' credit cards from their Microsoft accounts
 
 D. The Teams app permission policy for the Copilot app
 
-**38.** Legal wants a custom AI disclaimer linking to the company AI policy shown to Copilot users, and wants image and video generation disabled tenant-wide. Where are both controlled?
+**38.** Legal wants a custom AI disclaimer linking to the company AI policy shown to Copilot users, and wants Copilot image generation disabled tenant-wide. Where are both controlled?
 
 A. In each user's Copilot app settings, configured by the users themselves
 
@@ -516,7 +516,7 @@ D. Attack simulation reports for adoption; Threat Explorer for service health
 
 **1. C** — Sign-in page branding (logo, background, help-desk information) is Company branding in the Microsoft Entra admin center under Identity → User experiences. Org settings themes affect the Microsoft 365 app experience, SharePoint themes affect sites, and the Teams store customization affects the Teams app catalog — none of them brand the Entra sign-in page.
 
-**2. A** — A custom domain cannot be removed while any user, group, or object still references it in a UPN, email, or proxy address; those references must first move to another domain (typically the .onmicrosoft.com domain). There is no grace period or support-ticket requirement.
+**2. D** — A custom domain cannot be removed while any user, group, or object still references it in a UPN, email, or proxy address; those references must first move to another domain (typically the .onmicrosoft.com domain). There is no grace period or support-ticket requirement.
 
 **3. D** — Release preferences in the organization profile keep the organization on Standard release while enrolling selected users in Frontier for early validation. The Office Deployment Tool controls Office app update channels, not service feature rollout; Conditional Access and Message center preferences do not change feature release rings.
 
@@ -580,7 +580,7 @@ D. Attack simulation reports for adoption; Threat Explorer for service health
 
 **33. D** — Copilot respects permissions, so rollout risk equals current oversharing: discover with data access governance reports, remediate, pilot, then expand. Restricted SharePoint Search was a temporary guardrail and is retiring; deleting shared sites unreviewed destroys business content.
 
-**34. C** — Restricted SharePoint Search is retiring in favor of Restricted Content Discovery: new enablement blocked since July 31, 2026, full retirement January 31, 2027. It was never renamed or auto-migrated, and its allow-list capped at 100 sites.
+**34. C** — Restricted SharePoint Search is retiring in favor of Restricted Content Discovery: new enablement blocked since July 31, 2026, full retirement announced for January 31, 2027. It was never renamed or auto-migrated, and its allow-list capped at 100 sites.
 
 **35. B** — Web grounding is governed by the "Allow web search in Copilot" policy in the Cloud Policy service for Microsoft 365 (config.office.com, also surfaced through Intune) — the notable control outside Copilot > Settings — with a work-mode-off/web-mode-on middle path. Note the sovereign-cloud default: web search is off by default in GCC and DoD tenants.
 
@@ -588,7 +588,7 @@ D. Attack simulation reports for adoption; Threat Explorer for service health
 
 **37. A** — Self-service purchases are controlled in tenant Copilot settings in the Microsoft 365 admin center; turning the setting off stops employees from buying unmanaged Copilot subscriptions. App permission policies govern app availability, not purchasing.
 
-**38. C** — Tenant Copilot settings (the AI Administrator surface in the Microsoft 365 admin center) hold the custom AI disclaimer and the image/video generation controls. Company branding covers sign-in pages, and Purview information protection governs labels, not Copilot experience toggles.
+**38. C** — Tenant Copilot settings (the AI Administrator surface in the Microsoft 365 admin center) hold the custom AI disclaimer and the image generation control (video creation is governed through app enablement and spending policies unless your tenant exposes a dedicated switch — see Chapter 16). Company branding covers sign-in pages, and Purview information protection governs labels, not Copilot experience toggles.
 
 **39. B** — Pinning and allowing are separate controls: the Copilot app must be allowed by app permission policies (or app-centric management) or the setup-policy pin does nothing. For licensed users the app pins by default; the policy controls where it appears.
 

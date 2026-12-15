@@ -15,13 +15,13 @@ The book is a complete Microsoft 365 administration guide built around the skill
 
 ### What's inside
 
-- **17 in-depth chapters** — 696 pages in the paperback edition, 504 pages in the hardcover edition
+- **17 in-depth chapters** (Kindle, paperback, and hardcover editions)
 - **19 diagrams** that make the architecture and the flows click
 - **A hands-on lab in every chapter except the exam-strategy chapter (Chapter 15)**, which teaches the study and verification method instead — with exercises and explained answers
 - **160 review questions** with fully explained answer keys
 - **3 full mock exams (150 questions)**: two MS-102-style administration mocks plus an **AB-650 mock** weighted to the current exam domains (also in `mock-exam-ab650.md` here)
 - **A seven-week study plan** that takes you from Chapter 1 to exam day
-- **A PowerShell quick reference** (Appendix A), a full glossary, and a **1,149-entry index**
+- **A PowerShell quick reference** (Appendix A), a full glossary, and a full printed index
 
 ### A note on the exam
 
@@ -36,6 +36,7 @@ Microsoft retired **Exam MS-102 on November 30, 2026**. The administration skill
 | `CHANGELOG.md` | Facts verified against Microsoft Learn as of December 14, 2026 |
 | `powershell/appendix-a.ps1` | The full Appendix A PowerShell reference as a commented, runnable script |
 | `labs/ch01-lab.md` … `labs/ch17-lab.md` | Each chapter's hands-on lab, reformatted as a checklist you can tick off as you go |
+| `mock-exam-ab650.md` | The book's AB-650-weighted mock exam (50 questions, explained key) |
 | `practice-questions.md` | 30 brand-new practice questions (not in the book), with an explained answer key |
 | `scenarios.md` | 5 real-world case studies with step-by-step solutions |
 | `LICENSE` | Copyright and terms of use for this companion material |
