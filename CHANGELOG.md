@@ -58,5 +58,9 @@ Before publication, this book was audited in multiple passes against Microsoft's
 | PIM custom extensions are in preview and require Microsoft Entra ID Governance / Entra Suite, not Entra ID P2 alone | Microsoft Learn — Microsoft Entra Privileged Identity Management documentation | December 14, 2026 |
 | Microsoft Perception was announced as generally available at Ignite 2026, but Microsoft Learn still documents it as a limited public preview | Microsoft Learn — Microsoft Perception documentation | December 14, 2026 |
 
+| Customer Lockbox is included with Microsoft 365 or Office 365 E5 (G5 for government) and available to other plans with an Information Protection and Compliance or Advanced Compliance add-on; unapproved requests expire after 12 hours and all engineer actions are audit-logged | Microsoft Learn — Customer Lockbox requests | December 14, 2026 |
+| Cross-tenant mailbox migration requires a per-user, one-time Cross-Tenant User Data Migration license (assignable on source or target, also covers OneDrive); mailboxes on any hold are blocked and only user-visible content moves | Microsoft Learn — Cross-tenant mailbox migration | December 14, 2026 |
+| Microsoft Sentinel is generally available in the Microsoft Defender portal alongside Defender XDR (unified incidents and advanced hunting); the Azure portal experience is supported only until March 31, 2027 | Microsoft Learn — Microsoft Sentinel in the Microsoft Defender portal | December 14, 2026 |
+
 **Standing caution:** Microsoft 365 changes weekly. Defaults, portal layouts, and even exam outlines above were accurate against Microsoft documentation at the time of the audit (most recently re-checked December 14, 2026). Before applying any procedure in production, re-verify it in Microsoft Learn and prove it in a test tenant.
 
