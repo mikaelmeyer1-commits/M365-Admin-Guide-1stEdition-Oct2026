@@ -6,7 +6,7 @@
 ### Part 1 — Environments and creation control
 
 - [ ] Open **admin.powerplatform.microsoft.com**; under **Manage → Environments**, identify the **Default** environment and note who can build in it
-- [ ] Go to **Manage → Tenant settings** and review the environment-creation assignments; in a lab tenant, set Developer environment creation to **Only specific admins** and confirm the change
+- [ ] Go to **Manage → Tenant settings** and review the environment-creation assignments; in a lab tenant, set Developer environment creation to **Only specific admins** and confirm the change (this setting now governs only the creation of *managed* developer environments: unmanaged developer environments are deprecated)
 
 ### Part 2 — Data policy
 

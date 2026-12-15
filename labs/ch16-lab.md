@@ -5,7 +5,7 @@
 
 ### Part 1 — License, prerequisites, and Control System tour
 
-- [ ] In the Microsoft 365 admin center, assign the Copilot license to your test user (**Users → Active users → Licenses and apps**); confirm the user's base plan (E3/E5 or equivalent) is present — the add-on cannot stand alone
+- [ ] In the Microsoft 365 admin center, assign the Copilot license to your test user (**Users → Active users → Licenses and apps**); confirm the user's base plan (E3/E5 or equivalent) is present for the full experience — since December 1, 2026, Copilot can be purchased without a qualifying subscription, but work-data grounding and in-app Copilot presuppose the Microsoft 365 seat
 - [ ] Verify prerequisites for the test user: Entra ID account, primary mailbox in Exchange Online (`Get-EXOMailbox -Identity <upn> | Select-Object RecipientTypeDetails`), current Microsoft 365 Apps
 - [ ] Open **Copilot → Settings** and walk all four tabs; record the current state of: Pin Copilot Chat, agent access (All/No/Specific), and web search grounding
 - [ ] In the Teams admin center, open **Teams apps → Setup policies** and confirm whether the Copilot app is pinned and allowed for your test user
@@ -19,7 +19,7 @@
 ### Part 3 — Agent governance
 
 - [ ] In **Copilot → Settings → Data access → Agents**, change agent access to **Specific users or groups** and scope it to your test group; confirm a user outside the group cannot see agents
-- [ ] Open **Copilot → Agents → All agents**; export the inventory to Excel; select any agent and walk through the **Block** action (then unblock it)
+- [ ] Open **Microsoft 365 admin center → Agents → All agents**; export the inventory to Excel; select any agent and walk through the **Block** action (then unblock it)
 - [ ] In **Entra ID → Agent ID → All agent identities**, confirm every agent identity shows a sponsor; draft (on paper) a Conditional Access policy that blocks high-risk agent sign-ins — assignments, conditions, grant
 
 ### Part 4 — DSPM for AI and adoption

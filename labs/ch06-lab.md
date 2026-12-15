@@ -31,9 +31,9 @@
   ```powershell
   New-TransportRule -Name "Outbound legal disclaimer" `
     -FromScope InOrganization -SentToScope NotInOrganization `
-    -ApplyDisclaimerLocation Append `
-    -ApplyDisclaimerText "This message is confidential and intended only for the named recipient. If you received it in error, please notify the sender and delete it." `
-    -ApplyDisclaimerFallbackAction Wrap
+    -ApplyHtmlDisclaimerLocation Append `
+    -ApplyHtmlDisclaimerText "This message is confidential and intended only for the named recipient. If you received it in error, please notify the sender and delete it." `
+    -ApplyHtmlDisclaimerFallbackAction Wrap
   ```
 - [ ] Create the attachment-blocking rule:
   ```powershell

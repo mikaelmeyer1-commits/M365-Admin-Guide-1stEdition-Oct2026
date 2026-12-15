@@ -33,11 +33,11 @@
 
 ### Part C — Set OneDrive retention
 
-- [ ] In the SharePoint admin center, open **Settings → OneDrive → Retention**
-- [ ] Set **Days to retain a deleted user's OneDrive** to **365** and save
+- [ ] In the SharePoint admin center, open **Settings → Retention**
+- [ ] Set **Days to retain files a deleted user's OneDrive** to **365** and save
 - [ ] Confirm in PowerShell:
   ```powershell
   Set-SPOTenant -OrphanedPersonalSitesRetentionPeriod 365
   Get-SPOTenant | Select-Object OrphanedPersonalSitesRetentionPeriod
   ```
-- [ ] Review the manager-access (access delegation) setting on the same page and record whether it is on for your tenant
+- [ ] Review the access delegation setting under **More features → User profiles → Open → My Site Settings → Setup My Sites → My Site Cleanup** (**Enable access delegation**) and record whether it is on for your tenant

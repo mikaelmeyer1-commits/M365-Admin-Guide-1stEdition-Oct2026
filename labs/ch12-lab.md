@@ -23,7 +23,7 @@ New-RetentionCompliancePolicy -Name "Finance-Retain-7-Years" `
 New-RetentionComplianceRule -Policy "Finance-Retain-7-Years" `
   -Name "Retain 7 years then delete" `
   -RetentionDuration 2555 `
-  -ExpirationDateOption CreationAge `
+  -ExpirationDateOption CreationAgeInDays `
   -RetentionComplianceAction KeepAndDelete
 ```
 

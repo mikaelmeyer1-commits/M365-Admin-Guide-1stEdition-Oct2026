@@ -58,7 +58,7 @@ Equivalent PowerShell for the policy core (kept in simulation mode, like the por
 
 ```powershell
 New-DlpCompliancePolicy -Name "Block-CreditCards-SP-OD" `
-  -SharePointLocation All -OneDriveLocation All -Mode Test
+  -SharePointLocation All -OneDriveLocation All -Mode TestWithNotifications
 
 New-DlpComplianceRule -Policy "Block-CreditCards-SP-OD" `
   -Name "Credit card - high confidence" `

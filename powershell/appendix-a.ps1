@@ -1,8 +1,8 @@
 <#
 ================================================================================
- Microsoft 365 Administration — The Complete Study Guide (First Edition)
+ Microsoft 365 Administration — The Complete Study Guide (First Edition, December 2026)
  Appendix A: PowerShell Quick Reference — companion script
- Author : Mikaël Meyer, MSc.
+ Author : Mikaël Meyer, BBA, MSc.
  Source : Appendix A of the book, converted to a commented, runnable script.
 ================================================================================
 
@@ -79,11 +79,15 @@ Get-MgUserMemberOf -UserId "adele@contoso.com"
 # List a user's registered MFA methods
 Get-MgUserAuthenticationMethod -UserId "adele@contoso.com"
 
-# Microsoft Entra PowerShell equivalents (connect with Connect-Entra -Scopes "User.Read.All"):
+# Microsoft Entra PowerShell equivalents
+# (connect with Connect-Entra -Scopes "User.ReadWrite.All","UserAuthenticationMethod.Read.All"):
 #   Get-EntraUser -All
 #   Get-EntraUser -UserId "adele@contoso.com"
-#   New-EntraUser -DisplayName "Adele Vance" -UserPrincipalName "adele@contoso.com" -MailNickname "adele" -AccountEnabled
+#   New-EntraUser -DisplayName "Adele Vance" -UserPrincipalName "adele@contoso.com" -MailNickname "adele" -AccountEnabled $true -PasswordProfile $passwordProfile
 #   Get-EntraUserAuthenticationMethod -UserId "adele@contoso.com"
+# Note: New-EntraUser takes a password-profile object — define it first:
+#   $passwordProfile = New-Object -TypeName Microsoft.Open.AzureAD.Model.PasswordProfile
+#   $passwordProfile.Password = "<strong-password>"
 
 # --- Groups ------------------------------------------------------------------
 
@@ -222,8 +226,8 @@ Get-SPOSite -Limit All | Select-Object Url, Title, StorageUsageCurrent, SharingC
 # Site details
 Get-SPOSite -Identity https://contoso.sharepoint.com/sites/finance
 
-# Create a team site
-New-SPOSite -Url https://contoso.sharepoint.com/sites/projects -Owner admin@contoso.com -StorageQuota 10240 -Title "Projects"
+# Create a team site (not group-connected)
+New-SPOSite -Url https://contoso.sharepoint.com/sites/projects -Owner admin@contoso.com -StorageQuota 10240 -Template "STS#3" -Title "Projects"
 
 # Set a site's storage quota
 Set-SPOSite -Identity https://contoso.sharepoint.com/sites/finance -StorageQuota 51200
@@ -243,8 +247,11 @@ Set-SPOTenant -SharingDomainRestrictionMode AllowList -SharingAllowedDomainList 
 # Disable external sharing tenant-wide
 Set-SPOTenant -SharingCapability Disabled
 
-# Enable versioning defaults / OneDrive settings
+# View OneDrive tenant settings
 Get-SPOTenant | Select-Object OneDriveStorageQuota, OrphanedPersonalSitesRetentionPeriod
+
+# Check a file's sensitivity label (after Connect-SPOService)
+Get-FileSensitivityLabelInfo -FileUrl "https://contoso.sharepoint.com/sites/finance/Shared Documents/Document.docx"
 
 # List deleted sites (recycle bin)
 Get-SPODeletedSite -Limit All
@@ -328,8 +335,6 @@ Get-LabelPolicy | Select-Object Name, Labels, Mode
 # Create a label policy
 New-LabelPolicy -Name "Publish Confidential" -Labels "Confidential" -ExchangeLocation "All" -SharePointLocation "All" -OneDriveLocation "All"
 
-# Check a file's label (SharePoint): use Get-FileSensitivityLabelInfo via the
-# SharePoint/PnP tooling where applicable.
 
 # --- DLP ---------------------------------------------------------------------
 
@@ -342,8 +347,8 @@ Get-DlpComplianceRule -Policy "PCI Protection" | Select-Object Name, Disabled
 # Sensitive info types available
 Get-DlpSensitiveInformationType | Select-Object Name, Publisher
 
-# Create a DLP policy (basic)
-New-DlpCompliancePolicy -Name "PCI Protection" -ExchangeLocation All -SharePointLocation All -OneDriveLocation All -TeamsLocation All -Mode Enable
+# Create a DLP policy (basic, simulation mode — switch to Enable after reviewing matches)
+New-DlpCompliancePolicy -Name "PCI Protection" -ExchangeLocation All -SharePointLocation All -OneDriveLocation All -TeamsLocation All -Mode TestWithNotifications
 
 # Create a DLP rule
 New-DlpComplianceRule -Name "Block cards externally" -Policy "PCI Protection" -ContentContainsSensitiveInformation @{ Name = "Credit Card Number"; MinCount = 1 } -BlockAccess $true
@@ -359,11 +364,13 @@ Get-RetentionCompliancePolicy | Select-Object Name, Enabled, Mode
 # List retention rules in a policy
 Get-RetentionComplianceRule -Policy "7-Year Finance" | Select-Object Name, RetentionDuration, RetentionComplianceAction
 
-# Create a retention policy
-New-RetentionCompliancePolicy -Name "7-Year Finance" -ExchangeLocation All -SharePointLocation All -OneDriveLocation All -TeamsChannelLocation All -TeamsChatLocation All -Enabled $true
+# Create a retention policy (Teams locations belong to a separate parameter set)
+New-RetentionCompliancePolicy -Name "7-Year Finance" -ExchangeLocation All -SharePointLocation All -OneDriveLocation All -Enabled $true
+New-RetentionCompliancePolicy -Name "7-Year Finance - Teams" -TeamsChannelLocation All -TeamsChatLocation All -Enabled $true
 
 # Create a retention rule (keep 7 years, then delete)
 New-RetentionComplianceRule -Name "Keep7Delete" -Policy "7-Year Finance" -RetentionDuration 2555 -RetentionComplianceAction KeepAndDelete
+New-RetentionComplianceRule -Name "Keep7Delete-Teams" -Policy "7-Year Finance - Teams" -RetentionDuration 2555 -RetentionComplianceAction KeepAndDelete
 
 # List retention labels
 Get-ComplianceTag | Select-Object Name, RetentionDuration, RetentionAction

@@ -1,6 +1,6 @@
 # Practice Questions — New Set (Not in the Book)
 
-**Book:** *Microsoft 365 Administration — The Complete Study Guide*, First Edition (October 2026), by Mikaël Meyer, MSc.
+**Book:** *Microsoft 365 Administration — The Complete Study Guide*, First Edition (December 2026), by Mikaël Meyer, BBA, MSc.
 
 These 30 multiple-choice questions were written fresh for this companion repository. They are **not** the book's 160 review questions and **not** either mock exam. They were inspired by Microsoft Learn documentation and the MS-102 study guide objectives, and each targets a misconception that working administrators commonly bring to the exam. They are not official Microsoft questions, and no actual certification exam content is reproduced.
 
@@ -21,7 +21,7 @@ D. The group stops updating and keeps its last known membership
 
 A. `Set-MsolUserLicense -AddLicenses <skuId>`
 B. `Assign-MgUserLicense -UserId <id> -SkuId <skuId>`
-C. `Set-MgUserLicense -UserId <id> -AddLicenses @{ SkuId = "<skuId>" } -RemoveLicenses @()`
+C. `Set-MgUserLicense -UserId <id> -AddLicenses @(@{ SkuId = "<skuId>" }) -RemoveLicenses @()`
 D. `New-MgUserLicenseAssignment -UserId <id> -SkuId <skuId>`
 
 **3.** A shared mailbox holds 45 GB of mail. Sign-in on its account is blocked. What licensing does it need?
@@ -124,7 +124,7 @@ D. You must wait for the next Connect Sync cycle
 **16.** In the Standard and Strict preset security policies, what is the Safe Attachments action?
 
 A. Dynamic Delivery
-B. Replace
+B. Monitor
 C. Block
 D. Redirect to the admin mailbox
 
@@ -248,7 +248,7 @@ D. MS-102 is not retiring; the date was postponed
 
 **5. D.** Group-based licensing does not process nested groups — members of a nested group do not inherit the parent group's licenses. This is one of the most common "the group has the license but the user doesn't" support cases.
 
-**6. A.** Connect Sync's default delta cycle is every 30 minutes. Option B (10–20 minutes) is Cloud Sync's provisioning cadence — the exam deliberately pairs these two numbers.
+**6. A.** Connect Sync's default delta cycle is every 30 minutes. Option C (every 2 minutes) is Cloud Sync's synchronization cadence — the exam deliberately pairs these two engines' numbers.
 
 **7. D.** Seamless SSO creates the `AZUREADSSOACC` computer account in AD DS, whose Kerberos keys are used to issue the SSO tokens. Protecting and periodically rolling over that account's password is part of operating SSO securely.
 
@@ -274,7 +274,7 @@ D. MS-102 is not retiring; the date was postponed
 
 ## Domain 4 — Defender XDR and Defender for Office 365
 
-**16. C.** Safe Attachments in both preset policies uses **Block**. Dynamic Delivery is a common confusion — it is an available Safe Attachments action in custom policies, but it is not what the presets apply.
+**16. C.** Safe Attachments in both preset policies uses **Block**. Dynamic Delivery is a common confusion — it is an available Safe Attachments action in custom policies, but it is not what the presets apply. (The full action list is Off, Monitor, Block, and Dynamic delivery; there is no Replace action.)
 
 **17. C.** Precedence: Strict preset first, then Standard preset, then evaluation policies, then custom policies in priority order, then built-in defaults. When a preset covers a user, it wins over your custom policy for the features it governs — check preset coverage before debugging your own policy.
 

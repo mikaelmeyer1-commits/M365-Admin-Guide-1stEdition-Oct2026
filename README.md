@@ -1,7 +1,7 @@
 # Microsoft 365 Administration — The Complete Study Guide
 
-**First Edition — October 2026**
-**Author: Mikaël Meyer, MSc.**
+**First Edition — December 2026**
+**Author: Mikaël Meyer, BBA, MSc.**
 
 Welcome to the online companion for *Microsoft 365 Administration — The Complete Study Guide*. This repository is the living extension of the book: the same material, reshaped for the screen, plus a few extras that a printed page can't hold.
 
@@ -25,7 +25,7 @@ The book prepares you for **Exam MS-102: Microsoft 365 Administrator** and the *
 
 ### A note on the exam
 
-Microsoft retires **Exam MS-102 on November 30, 2026**. The administration skills in this book remain the daily work of Microsoft 365 administrators, and the final chapters map your path forward — including Microsoft's newer **AB-650** exam, *Administering Microsoft 365 and AI Services*, tied to the Microsoft 365 Certified: Microsoft 365 and AI Services Administrator Associate certification (the exam left beta and became generally available in the autumn of 2026 — see `errata.md`). AB-650 is a relevant current pathway, not an identical replacement for MS-102 — and this book is candid about that distinction, including a disclosed discrepancy between the domain weightings shown on Microsoft's own study-guide page and exam-details page for the April 28, 2026 outline update. Check both official pages when you plan your preparation.
+Microsoft retired **Exam MS-102 on November 30, 2026**. The administration skills in this book remain the daily work of Microsoft 365 administrators, and the final chapters map your path forward — including Microsoft's newer **AB-650** exam, *Administering Microsoft 365 and AI Services*, tied to the Microsoft 365 Certified: Microsoft 365 and AI Services Administrator Associate certification (the exam left beta and became generally available in the autumn of 2026 — see `errata.md`). AB-650 is a relevant current pathway, not an identical replacement for MS-102 — and this book is candid about that distinction, including a disclosed discrepancy between the domain weightings shown on Microsoft's own study-guide page and exam-details page for the April 28, 2026 outline update. Check both official pages when you plan your preparation.
 
 ## What's in this repository
 
@@ -33,7 +33,7 @@ Microsoft retires **Exam MS-102 on November 30, 2026**. The administration skill
 |---|---|
 | `README.md` | This page |
 | `errata.md` | Errata and confirmed-current notes, kept current as Microsoft changes land |
-| `CHANGELOG.md` | Facts verified against Microsoft Learn as of November 2026 |
+| `CHANGELOG.md` | Facts verified against Microsoft Learn as of December 14, 2026 |
 | `powershell/appendix-a.ps1` | The full Appendix A PowerShell reference as a commented, runnable script |
 | `labs/ch01-lab.md` … `labs/ch17-lab.md` | Each chapter's hands-on lab, reformatted as a checklist you can tick off as you go |
 | `practice-questions.md` | 30 brand-new practice questions (not in the book), with an explained answer key |
@@ -49,8 +49,8 @@ Microsoft retires **Exam MS-102 on November 30, 2026**. The administration skill
 
 ## About the author
 
-**Mikaël Meyer, MSc.** is an IT leader and Microsoft 365 practitioner. He wrote this First Edition (October 2026) from in-depth study of the official Microsoft documentation and the Microsoft Learn certification paths — the same sources working administrators rely on — organized into the structured, step-by-step form he teaches with.
+**Mikaël Meyer, BBA, MSc.** is an IT leader and Microsoft 365 practitioner. He wrote this First Edition (December 2026) from in-depth study of the official Microsoft documentation and the Microsoft Learn certification paths — the same sources working administrators rely on — organized into the structured, step-by-step form he teaches with.
 
 ## Legal
 
-*Microsoft 365 Administration — The Complete Study Guide*, First Edition. Copyright © 2026 Mikaël Meyer, MSc. All rights reserved. This is an independent study guide; it is not affiliated with, sponsored by, endorsed by, or approved by Microsoft Corporation. Microsoft, Microsoft 365, Microsoft Entra, Microsoft Defender, Microsoft Purview, Microsoft Intune, Microsoft Teams, Exchange Online, SharePoint, OneDrive, Windows, Azure, and PowerShell are trademarks of the Microsoft group of companies. See `LICENSE` for the full terms covering this repository.
+*Microsoft 365 Administration — The Complete Study Guide*, First Edition. Copyright © 2026 Mikaël Meyer, BBA, MSc. All rights reserved. This is an independent study guide; it is not affiliated with, sponsored by, endorsed by, or approved by Microsoft Corporation. Microsoft, Microsoft 365, Microsoft Entra, Microsoft Defender, Microsoft Purview, Microsoft Intune, Microsoft Teams, Exchange Online, SharePoint, OneDrive, Windows, Azure, and PowerShell are trademarks of the Microsoft group of companies. See `LICENSE` for the full terms covering this repository.

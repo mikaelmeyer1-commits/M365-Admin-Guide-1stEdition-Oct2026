@@ -10,7 +10,7 @@
 - [ ] Under **Target resources**, choose **All cloud apps**
 - [ ] Under **Conditions**, leave everything unconfigured for now (the policy should challenge admins in every context)
 - [ ] Under **Grant**, select **Grant access** and check **Require multifactor authentication**; choose **Require all the selected controls** (only one is selected)
-- [ ] Before enabling, add an exclusion: under **Users → Exclude**, add your break-glass emergency account (create a cloud-only user `breakglass@<tenant>` first if one does not exist)
+- [ ] Before enabling, add an exclusion: under **Users → Exclude**, add your two break-glass emergency accounts (create two cloud-only break-glass users first if they do not exist)
 - [ ] Set **Enable policy** to **Report-only** and select **Create**
 - [ ] Sign in as the test User Administrator account, then check **Protection → Conditional Access → Sign-in logs** (or **Identity → Monitoring & health → Sign-in logs**) and confirm the sign-in shows the policy result "Report-only: Success/Failure" indicating MFA would have been required
 - [ ] Open **Conditional Access → What If**, simulate the admin user signing in to the Microsoft 365 portal from a mobile browser, and confirm `CA001` appears in the policies that would apply

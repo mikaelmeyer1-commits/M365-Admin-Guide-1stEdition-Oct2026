@@ -11,7 +11,7 @@
 - [ ] Go to **Email & collaboration → Policies & rules → Threat policies → Preset Security Policies**
 - [ ] Select **Strict protection** and then **Manage protection settings**
 - [ ] Under **Apply Exchange Online protection**, choose **Specific recipients**, add the **MDO-Pilot** group, and select **Next**
-- [ ] Under **Apply Defender for Office 365 protection**, add **MDO-Pilot** again, select **Next**, review, and select **Confirm**
+- [ ] Under **Apply Defender for Office 365 protection**, add **MDO-Pilot** again and select **Next**; on the **Impersonation protection** pages, add the users and domains to protect and any trusted senders/domains not to flag (or select **Next** to skip them for this lab), then review and select **Confirm**
 - [ ] In PowerShell, run `Get-EOPProtectionPolicyRule` and `Get-ATPProtectionPolicyRule` to view the rules created for the preset
 
 ### Part B: Create a custom anti-phishing policy with impersonation protection
@@ -32,7 +32,7 @@
   ```powershell
   New-AntiPhishRule -Name "Pilot Impersonation Watch" `
     -AntiPhishPolicy "Pilot Impersonation Watch" `
-    -SentToMemberOf "MDO-Pilot" -State Enabled
+    -SentToMemberOf "MDO-Pilot" -Enabled $true
   ```
 - [ ] In the Defender portal, open **Threat policies → Anti-phishing**, select the new policy, and confirm the impersonation section lists the protected user and enabled mailbox intelligence
 
