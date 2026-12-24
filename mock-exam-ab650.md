@@ -1,6 +1,6 @@
 # Mock Exam — AB-650: Administering Microsoft 365 and AI Services
 
-This mock exam contains **50 original, scenario-based questions** weighted to the published **Exam AB-650** skills outline: Configure and manage Microsoft 365 tenants and workloads (20–25%, Q1–11), Govern and secure Microsoft 365 tenants and workloads (40–45%, Q12–32), and Manage and secure AI services in Microsoft 365 (35–40%, Q33–50). It is a study and self-assessment tool only — none of these questions are taken from the real exam, and Microsoft does not publish an exact question count for AB-650. You have a suggested **100 minutes** to complete all 50 questions in one sitting, without reference material, to simulate exam conditions. The passing benchmark is **700 out of 1000 points** on Microsoft's scaled score — as an informal rule of thumb, aim for at least 35 of 50 questions correct (roughly 70 percent), but remember scaled scoring is not a straight percentage, and score each domain separately: a pass-level total that hides a weak AI-services domain is not readiness. As of December 2026, Microsoft had not yet published an official Practice Assessment for AB-650 (it usually appears within about eight weeks of an exam leaving beta and becoming generally available), so timed mocks like this one are your practice option until it appears — re-check Microsoft Learn before booking, and re-check the live study guide, because Microsoft revises outlines.
+This mock exam contains **50 original, scenario-based questions** weighted to the published **Exam AB-650** skills outline: Configure and manage Microsoft 365 tenants and workloads (20–25%, Q1–11), Govern and secure Microsoft 365 tenants and workloads (40–45%, Q12–32), and Manage and secure AI services in Microsoft 365 (35–40%, Q33–50). It is a study and self-assessment tool only — none of these questions are taken from the real exam, and Microsoft does not publish an exact question count for AB-650. You have a suggested **100 minutes** to complete all 50 questions in one sitting, without reference material, to simulate exam conditions. The passing benchmark is **700 out of 1000 points** on Microsoft's scaled score — as an informal rule of thumb, aim for at least 35 of 50 questions correct (roughly 70 percent), but remember scaled scoring is not a straight percentage, and score each domain separately: a pass-level total that hides a weak AI-services domain is not readiness. As of late December 2026, Microsoft had not yet published an official Practice Assessment for AB-650 (it usually appears within about eight weeks of an exam leaving beta and becoming generally available), so timed mocks like this one are your practice option until it appears — re-check Microsoft Learn before booking, and re-check the live study guide, because Microsoft revises outlines.
 
 Some options deliberately show retired cmdlets or wrong parameter values as distractors — they are the exam trap, not instructions; the answer key explains each one.
 
@@ -98,17 +98,17 @@ C. A shared mailbox does not require its own license (within size limits) and us
 
 D. Shared mailboxes can only be created with the retired MSOnline module in PowerShell
 
-**10.** Legal requires that Copilot in Teams meetings must not produce AI-generated notes from meeting transcripts for a specific group of executives, while other employees keep the feature. What is the correct control surface?
+**10.** Legal requires that Copilot in Teams meetings must not produce AI-generated notes from meeting transcripts for meetings organized by a specific group of executives, while other employees keep the feature. What is the correct control surface?
 
 A. Delete the executives' meeting recordings from OneDrive after every meeting
 
-B. A Teams meeting policy (or Copilot-related Teams policy settings) scoped to the executives that controls transcription and Copilot in meetings
+B. A Teams meeting policy assigned to the executives that turns Copilot (and intelligent recap) off for their meetings
 
 C. A Conditional Access policy blocking the Teams cloud app for the executives
 
 D. A retention label that deletes meeting transcripts after one day
 
-**11.** A broadly shared SharePoint site must stay accessible to everyone for business reasons, but its content must not feed organization-wide search or Copilot answers. Which SharePoint Advanced Management control fits?
+**11.** A broadly shared SharePoint site must stay accessible to everyone for business reasons, but its content must be kept out of broad organization-wide search and Copilot discovery. Which SharePoint Advanced Management control fits?
 
 A. Restricted Content Discovery, set per site in the SharePoint admin center
 
@@ -164,7 +164,7 @@ A. `New-MsolUser -UserPrincipalName $row.UPN -Password $row.Password` in a loop 
 
 B. `New-AzureADUser -DisplayName $row.Name -AccountEnabled $true` in a loop — the AzureAD module
 
-C. `New-MgUser -DisplayName $row.Name -UserPrincipalName $row.UPN -MailNickname $row.Nickname -AccountEnabled $true -PasswordProfile $PasswordProfile` in a loop
+C. `New-MgUser -DisplayName $row.Name -UserPrincipalName $row.UPN -MailNickname $row.Nickname -AccountEnabled:$true -PasswordProfile $PasswordProfile` in a loop
 
 D. `New-MgUser -DisplayName $row.Name -AccountEnabled` with no value, because Graph boolean parameters are switches
 
@@ -274,7 +274,7 @@ A. DLP policies cannot reach Copilot interactions; only sensitivity labels apply
 
 B. The documents must be deleted from SharePoint before Copilot can be governed
 
-C. DLP can exclude sensitive content from Copilot grounding based on sensitive information types, while normal user access to the documents continues
+C. Apply (or auto-apply) a sensitivity label to those documents and use a Purview DLP policy at the Microsoft Copilot, Copilot Chat, and Cowork location with the Sensitivity labels condition and the Prevent Copilot from processing content action; users keep normal access to the documents, though an excluded item may still appear in citations
 
 D. Conditional Access must block the Copilot cloud app for all users
 
@@ -344,7 +344,7 @@ A. It is the recommended permanent control and now supports 1,000 sites
 
 B. It was renamed Restricted Content Discovery and existing lists migrated automatically
 
-C. It is being retired in favor of Restricted Content Discovery: new enablement blocked since July 31, 2026, full retirement announced for January 31, 2027
+C. It is being retired in favor of Restricted Content Discovery: new enablement has been blocked since July 31, 2026, and Microsoft directs new discoverability decisions to Restricted Content Discovery
 
 D. It now also governs Teams chat and email grounding by default
 
@@ -370,7 +370,7 @@ D. Copilot Search replaces Microsoft Search and must be enabled per site collect
 
 **37.** Employees have been buying Copilot subscriptions themselves with corporate cards, creating unmanaged licenses. Which tenant setting stops self-service purchases?
 
-A. The self-service purchase setting for Copilot in the Microsoft 365 admin center's Copilot settings, turned off
+A. The self-service trials and purchases setting for Microsoft 365 Copilot (Settings > Org settings > Services), set to Do not allow
 
 B. A Conditional Access policy blocking the Microsoft Store cloud app
 
@@ -424,7 +424,7 @@ A. Copilot answers from the ticket, because indexing copies content into the ten
 
 B. Copilot shows the ticket title only, as a teaser for access requests
 
-C. The connector content is indexed with its permissions, so Copilot and search only surface it to people who could already see it at the source
+C. The connector content is indexed with its permissions (the connector is configured to honor source permissions), so Copilot and search only surface it to people who could already see it at the source
 
 D. The ticket is emailed to the user with a sensitivity label applied
 
@@ -458,7 +458,7 @@ C. Ownerless agents inherit the Global Administrator's permissions until claimed
 
 D. Ownerless agents only appear in tenants without Copilot licenses
 
-**46.** A well-meaning employee shared a "find everyone's salaries" agent with the entire organization. Which control would have prevented org-wide sharing, and where does it live?
+**46.** An employee shared an Agent Builder "find everyone's salaries" agent with the entire organization. Which control, set beforehand, would have prevented org-wide sharing, and where does it live?
 
 A. Deleting the employee's Copilot license after the fact
 
@@ -466,11 +466,11 @@ B. A retention label on the agent's SharePoint site
 
 C. The Teams meeting policy for the employee's department
 
-D. The who-can-share-agents-with-the-entire-organization control, under Copilot > Settings > Data access > Agents, scoped to specific users/groups or nobody
+D. The org-wide sharing control under Agents > Settings > Sharing, set to specific users/groups or No users
 
 **47.** An agent submitted for org-wide publishing is waiting in the registry, and a different agent is actively misbehaving in production. Which registry actions match each situation?
 
-A. Approve or reject the submission in the Requests tab; block the misbehaving agent in Agents > All agents
+A. Publish (approve) or reject the submission in the Requests tab; block the misbehaving agent in Agents > All agents
 
 B. Delete both agents immediately; the registry has no review workflow
 
@@ -532,9 +532,9 @@ D. Attack simulation reports for adoption; Threat Explorer for service health
 
 **9. C** — Shared mailboxes do not need their own license within size limits; technicians access them with their own credentials via delegated permissions (Full Access/Send As), and the shared account's direct sign-in remains blocked. Sharing one password among five people is exactly what delegation exists to avoid.
 
-**10. B** — Copilot in Teams meetings and transcription are governed through Teams meeting/Copilot policy settings scoped to users or groups, so executives can be excluded while others keep the feature. Deleting recordings after the fact is not a control, and blocking Teams entirely or deleting transcripts by retention does not match the requirement.
+**10. B** — Copilot in Teams meetings is governed through the organizer's Teams meeting policy, so executives' meetings can be excluded while others keep the feature. Turning transcription off alone is no longer sufficient: intelligent recap can generate an AI summary without a saved transcript, so Copilot/recap must be off in the organizer's meeting policy. Deleting recordings after the fact is not a control, and blocking Teams entirely or deleting transcripts by retention does not match the requirement.
 
-**11. A** — Restricted Content Discovery (SharePoint Advanced Management) is the per-site scalpel: the site stays shared and usable, but its content is blocked from organization-wide search and Copilot answers unless the user owns it or recently interacted with it. It does not change the sharing model.
+**11. A** — Restricted Content Discovery (SharePoint Advanced Management) is the per-site scalpel: the site stays shared and usable, but its content is blocked from organization-wide search and Copilot answers unless the user owns it or recently interacted with it; site-scoped search and open-document experiences are unaffected, and propagation takes time. It does not change the sharing model.
 
 **12. D** — Entra B2B guest invitations plus cross-tenant access settings scoped to the partner tenant give controlled, reviewable guest access for that partner only. Anonymous links and published sites abandon identity control; member accounts make Contoso responsible for partner credentials.
 
@@ -544,7 +544,7 @@ D. Attack simulation reports for adoption; Threat Explorer for service health
 
 **15. A** — Administrative units scope delegated administration: a role such as User Administrator assigned with an administrative-unit scope manages only that unit's members. Dynamic groups organize membership but do not scope admin rights; separate tenants are disproportionate.
 
-**16. C** — Graph PowerShell creates users with New-MgUser, and boolean parameters such as -AccountEnabled require explicit values ($true/$false) — they are not switches. MSOnline (New-MsolUser) and AzureAD (New-AzureADUser) are retired modules shown as distractors.
+**16. C** — Graph PowerShell creates users with New-MgUser; its Boolean parameters are switches, so -AccountEnabled takes no separate value (write -AccountEnabled or -AccountEnabled:$true; use -AccountEnabled:$false to disable). Option D is incomplete: it omits the required -UserPrincipalName, -MailNickname and -PasswordProfile. MSOnline (New-MsolUser) and AzureAD (New-AzureADUser) are retired modules shown as distractors.
 
 **17. C** — The Authentication methods policy in the Entra admin center enables methods such as FIDO2/passkeys and scopes them to groups for staged rollout. Conditional Access consumes authentication methods but does not enable or scope them; the legacy per-user MFA page manages older settings.
 
@@ -556,7 +556,7 @@ D. Attack simulation reports for adoption; Threat Explorer for service health
 
 **21. D** — Report-only mode evaluates the policy against real sign-ins and records what would have happened in sign-in logs and Conditional Access insights, without enforcing anything — the supported way to measure impact before switching the policy On.
 
-**22. C** — Risk is enforced through Conditional Access: user-risk and sign-in-risk conditions with grant controls such as password change with MFA or MFA challenge. The legacy ID Protection risk-policy blades were retired (October 1, 2026) and are a distractor; PIM governs privileged activation, not user risk remediation.
+**22. C** — Risk is enforced through Conditional Access: user-risk and sign-in-risk conditions with grant controls such as password change with MFA or MFA challenge, in separate Conditional Access policies for user risk and sign-in risk — do not combine both conditions in one policy. The legacy ID Protection risk-policy blades were retired (October 1, 2026) and are a distractor; PIM governs privileged activation, not user risk remediation.
 
 **23. A** — Authentication strengths let a Conditional Access policy require a phishing-resistant strength (passkeys/FIDO2, certificate-based authentication, Windows Hello for Business) for administrator roles, excluding weaker methods such as SMS and voice. Sign-in frequency and device conditions do not control method strength.
 
@@ -566,13 +566,13 @@ D. Attack simulation reports for adoption; Threat Explorer for service health
 
 **26. D** — Attack simulation training runs simulated phishing (including credential-harvest payloads), measures user actions, and assigns training automatically. Threat Explorer and AIR investigate real threats; the Submissions portal handles user-reported messages.
 
-**27. C** — Purview DLP reaches Copilot interactions: policies based on sensitive information types can exclude sensitive content from Copilot grounding while users keep normal access to the documents. Blocking the Copilot app or deleting content overshoots the requirement.
+**27. C** — At the Copilot DLP location, sensitive information types govern prompt text (blocking external web search or, in preview, the prompt response); excluding files and emails from Copilot processing is done with the Sensitivity labels condition, so label the card-number documents (auto-labeling can find them by SIT) and prevent Copilot from processing that label. Direct user access continues. Blocking the Copilot app or deleting content overshoots the requirement.
 
 **28. B** — Copilot grounding respects permissions and label protection: content a user cannot open does not feed their answers, and encryption/restriction labels bound what Copilot can do with labeled content. Indexing does not strip labels, and Copilot does not request access on the user's behalf.
 
 **29. A** — Retention labels apply a retention period with disposition review at the end, and retained content cannot be permanently deleted before the period expires. DLP governs sharing, versioning keeps copies but not a governed lifecycle, and manual litigation hold is neither label-driven nor disposition-managed.
 
-**30. B** — DSPM for AI (classic) ships one-click policies with recognizable names — DLP detecting sensitive info added to AI sites, insider-risk policies for visiting AI sites and risky AI usage — plus activity visibility into AI interactions. CCS data-access settings govern Copilot reach, not third-party AI-site data loss.
+**30. B** — Microsoft Purview Data Security Posture Management (DSPM, with the original AI experience remaining as DSPM for AI (classic)) ships one-click policies with recognizable names — DLP detecting sensitive info added to AI sites, insider-risk policies for visiting AI sites and risky AI usage — plus activity visibility into AI interactions. CCS data-access settings govern Copilot reach, not third-party AI-site data loss.
 
 **31. A** — DSPM for AI runs weekly data assessments against the top 100 SharePoint sites used by Copilot, flagging overshared, frequently accessed, or unlabeled sensitive data — a ready-made remediation backlog before license expansion.
 
@@ -580,23 +580,23 @@ D. Attack simulation reports for adoption; Threat Explorer for service health
 
 **33. D** — Copilot respects permissions, so rollout risk equals current oversharing: discover with data access governance reports, remediate, pilot, then expand. Restricted SharePoint Search was a temporary guardrail and is retiring; deleting shared sites unreviewed destroys business content.
 
-**34. C** — Restricted SharePoint Search is retiring in favor of Restricted Content Discovery: new enablement blocked since July 31, 2026, full retirement announced for January 31, 2027. It was never renamed or auto-migrated, and its allow-list capped at 100 sites.
+**34. C** — Restricted SharePoint Search is retiring in favor of Restricted Content Discovery: new enablement blocked since July 31, 2026. It was never renamed or auto-migrated, and its allow-list capped at 100 sites.
 
 **35. B** — Web grounding is governed by the "Allow web search in Copilot" policy in the Cloud Policy service for Microsoft 365 (config.office.com, also surfaced through Intune) — the notable control outside Copilot > Settings — with a work-mode-off/web-mode-on middle path. Note the sovereign-cloud default: web search is off by default in GCC and DoD tenants.
 
 **36. C** — Microsoft 365 Copilot Search needs no separate setup: licensed users find it in the Copilot app, searching across Microsoft 365 and connected data, and administrators tune it with bookmarks and connectors. It is not a per-site-collection feature or a Frontier-only preview.
 
-**37. A** — Self-service purchases are controlled in tenant Copilot settings in the Microsoft 365 admin center; turning the setting off stops employees from buying unmanaged Copilot subscriptions. App permission policies govern app availability, not purchasing.
+**37. A** — Self-service purchases are controlled per product under Settings > Org settings > Services > Self-service trials and purchases; setting Microsoft 365 Copilot to Do not allow stops employees from buying unmanaged Copilot subscriptions (allow up to 72 hours for the policy to take effect). App permission policies govern app availability, not purchasing.
 
-**38. C** — Tenant Copilot settings (the AI Administrator surface in the Microsoft 365 admin center) hold the custom AI disclaimer and the image generation control (video creation is governed through app enablement and spending policies unless your tenant exposes a dedicated switch — see Chapter 16). Company branding covers sign-in pages, and Purview information protection governs labels, not Copilot experience toggles.
+**38. C** — Tenant Copilot settings (the AI Administrator surface in the Microsoft 365 admin center) hold the custom AI disclaimer (with a link to the company AI policy) and the image generation control. Company branding covers sign-in pages, and Purview information protection governs labels, not Copilot experience toggles.
 
 **39. B** — Pinning and allowing are separate controls: the Copilot app must be allowed by app permission policies (or app-centric management) or the setup-policy pin does nothing. For licensed users the app pins by default; the policy controls where it appears.
 
-**40. D** — A spending policy is an access control, not just a budget: a user can use Cowork only if a spending policy selecting Cowork covers them, so removing users from every such policy revokes access while seat licenses stay intact. Blocking the agent tenant-wide overshoots a pilot-scoped change.
+**40. D** — A spending policy is an access control, not just a budget: a user can use Cowork only if a spending policy selecting Cowork covers them, so removing users from every such policy revokes access while seat licenses stay intact, including any All users/default policy: if such a policy selects Cowork, remove Cowork from that policy or narrow its scope — a low credit limit does not block access. Blocking the agent tenant-wide overshoots a pilot-scoped change.
 
 **41. B** — Third-party AI providers operating as Microsoft subprocessors are controlled per population — everyone, nobody, or specific users/groups — so Research-only enablement is a supported scoping. Users do not self-enable providers, and no separate tenant is required.
 
-**42. C** — Copilot connectors index external content with its permissions (and federated connectors fetch in real time under the user's identity), so Copilot and search only surface content the user could already see at the source. Indexing into the tenant does not launder permissions.
+**42. C** — Copilot connectors index external content with its permissions (and federated connectors fetch in real time under the user's identity), so Copilot and search only surface content the user could already see at the source, when the connector is configured for source-permission trimming (the default); an Everyone setting would deliberately widen visibility. Indexing into the tenant does not launder permissions.
 
 **43. C** — Every Entra Agent ID identity has a sponsor, a named human accountable for the agent — the same standard applied to service principals. Agent identities are governed, not ownerless by design, and accountability does not default to the Global Administrator.
 
@@ -604,7 +604,7 @@ D. Attack simulation reports for adoption; Threat Explorer for service health
 
 **45. B** — Ownerless agents are the agent equivalent of orphaned service accounts; Agent 365 surfaces them for ownership tracking so an administrator assigns an accountable owner or blocks/removes the agent. They are not auto-deleted and do not inherit administrator permissions.
 
-**46. D** — The who-can-share-agents-with-the-entire-organization control under Copilot > Settings > Data access > Agents (all users who can access agents by default; nobody or specific users/groups when tightened) prevents org-wide agent publishing by ordinary employees.
+**46. D** — Agents > Settings > Sharing controls who can share Agent Builder agents with the entire organization (All users by default; Specific users or groups, or No users, when tightened). It applies to new sharing actions only and does not revoke existing access or block direct sharing with named people.
 
 **47. A** — The registry workflow is approve/reject for org-wide publishing submissions in the Requests tab, and block as the incident-response action for a misbehaving agent in Agents > All agents — the agent equivalent of blocking a compromised user's sign-in.
 
