@@ -66,3 +66,10 @@ Before publication, this book was audited in multiple passes against Microsoft's
 
 **Standing caution:** Microsoft 365 changes weekly. Defaults, portal layouts, and even exam outlines above were accurate against Microsoft documentation at the time of the audit (most recently re-checked December 14, 2026). Before applying any procedure in production, re-verify it in Microsoft Learn and prove it in a test tenant.
 
+## 2026-12-24 — External audit triage (ChatGPT, Meta AI, Mistral Vibe on v17)
+
+- AB-650 coverage additions: Copilot in Teams meetings, SharePoint Search/SAM readiness, Entra contacts, Microsoft 365 Backup procedure, Cowork administration, authentication strengths, new Outlook.
+- Mock exams: Mock 2 options reshuffled (predictable key pattern broken), Mock 1 late answers balanced, AB-650 mock Q2/Q17/Q22 differentiated from Mock 1. All 150 keys re-verified.
+- Glossary expanded 46 → 101 terms; index curated.
+- Companion mock AB-650 resynchronized with the book.
+

@@ -1,6 +1,6 @@
 # Mock Exam — AB-650: Administering Microsoft 365 and AI Services
 
-This mock exam contains **50 original, scenario-based questions** weighted to the published **Exam AB-650** skills outline: Configure and manage Microsoft 365 tenants and workloads (20–25%, Q1–11), Govern and secure Microsoft 365 tenants and workloads (40–45%, Q12–32), and Manage and secure AI services in Microsoft 365 (35–40%, Q33–50). It is a study and self-assessment tool only — none of these questions are taken from the real exam, and Microsoft does not publish an exact question count for AB-650. You have a suggested **100 minutes** to complete all 50 questions in one sitting, without reference material, to simulate exam conditions. The passing benchmark is **700 out of 1000 points** on Microsoft's scaled score — as an informal rule of thumb, aim for at least 35 of 50 questions correct (roughly 70 percent), but remember scaled scoring is not a straight percentage, and score each domain separately: a pass-level total that hides a weak AI-services domain is not readiness. As of late December 2026, Microsoft had not yet published an official Practice Assessment for AB-650 (it usually appears within about eight weeks of an exam leaving beta and becoming generally available), so timed mocks like this one are your practice option until it appears — re-check Microsoft Learn before booking, and re-check the live study guide, because Microsoft revises outlines.
+This mock exam contains **50 original, scenario-based questions** weighted to the published **Exam AB-650** skills outline: Configure and manage Microsoft 365 tenants and workloads (20–25%, Q1–11), Govern and secure Microsoft 365 tenants and workloads (40–45%, Q12–32), and Manage and secure AI services in Microsoft 365 (35–40%, Q33–50). It is a study and self-assessment tool only — none of these questions are taken from the real exam, and Microsoft does not publish an exact question count for AB-650. You have a suggested **100 minutes** to complete all 50 questions in one sitting, without reference material, to simulate exam conditions. The passing benchmark is **700 out of 1000 points** on Microsoft's scaled score — as an informal rule of thumb, aim for at least 35 of 50 questions correct (roughly 70 percent), but remember scaled scoring is not a straight percentage, and score each domain separately: a pass-level total that hides a weak AI-services domain is not readiness. As of late December 2026, Microsoft had not yet published an official Practice Assessment for AB-650 (Microsoft states that Practice Assessments are usually available within eight weeks of an exam being out of beta and generally available), so timed mocks like this one are your practice option until it appears — re-check Microsoft Learn before booking, and re-check the live study guide, because Microsoft revises outlines.
 
 Some options deliberately show retired cmdlets or wrong parameter values as distractors — they are the exam trap, not instructions; the answer key explains each one.
 
@@ -18,7 +18,7 @@ C. Microsoft Entra admin center → Identity → User experiences → Company br
 
 D. Microsoft Teams admin center → Teams apps → Customize store, by uploading the company logo
 
-**2.** Fabrikam has migrated every user and group off the custom domain fabrikam.com and wants to remove the domain from its Microsoft 365 tenant. The removal fails. What is the most likely reason?
+**2.** After an acquisition, Contoso rebrands 1,400 staff from the legacy domain fabrikam.com to contoso.com. Every employee UPN and primary email address now uses contoso.com, yet removing fabrikam.com from the tenant still fails. Which leftover is the most likely blocker?
 
 A. The domain was verified less than 30 days ago and is still inside its verification grace period
 
@@ -26,7 +26,7 @@ B. Only the Global Administrator who originally added the domain is allowed to r
 
 C. Custom domains can only be removed by Microsoft Support after a service request is opened
 
-D. Some user, group, or other object in the tenant still references fabrikam.com in a UPN or email address
+D. A shared mailbox, distribution group, or other object still carries fabrikam.com in a proxy address, even though no employee sign-in uses it
 
 **3.** A company wants its whole organization to stay on Standard release for Microsoft 365 service features, while a 40-person pilot group receives eligible new features early through Frontier for validation. What should the administrator configure?
 
@@ -168,13 +168,13 @@ C. `New-MgUser -DisplayName $row.Name -UserPrincipalName $row.UPN -MailNickname 
 
 D. `New-MgUser -DisplayName $row.Name -AccountEnabled` with no value, because Graph boolean parameters are switches
 
-**17.** The security team wants FIDO2 security keys and passkeys enabled for the Finance group first, before a tenant-wide rollout. Where is this configured?
+**17.** A bank pilots passkeys for its 60 treasury staff. Only company-issued FIDO2 keys with attestation may register, personal authenticators must be refused, and the pilot must not enable the method for anyone else. Where is this configured?
 
-A. Conditional Access, by creating a policy that enables the authentication method
+A. Conditional Access, by creating a policy that enables the authentication method for the treasury group
 
-B. The legacy per-user MFA page, by checking FIDO2 for each Finance user
+B. The legacy per-user MFA page, by checking FIDO2 for each treasury user
 
-C. The Authentication methods policy in the Microsoft Entra admin center, scoping the FIDO2/passkey method to the Finance group
+C. The Authentication methods policy in the Microsoft Entra admin center, scoping the passkey (FIDO2) method to the treasury group and enforcing attestation with an allow-list of approved key models (AAGUIDs)
 
 D. The Microsoft 365 admin center's Org settings, under Security & Privacy
 
@@ -218,13 +218,13 @@ C. Assign the policy to a single test user and extrapolate the results to the te
 
 D. Enable the policy in report-only mode and review sign-in logs and Conditional Access insights
 
-**22.** Identity Protection flags a user as high risk after leaked-credential detection. The organization wants high-risk users forced through secure remediation, and medium-or-higher sign-in risk challenged with MFA. How is this enforced?
+**22.** After a credential-stuffing wave, a retailer wants two controls live within a week: employees at high user risk must complete secure remediation before accessing apps, and any sign-in at medium-or-higher sign-in risk must pass MFA — while 3,000 guest users from partner firms stay out of scope and the policies run in report-only mode for the first 48 hours. How is this enforced?
 
 A. Through the legacy ID Protection risk-policy blades, which remain the enforcement surface
 
 B. Through Privileged Identity Management activation settings for all users
 
-C. Through Conditional Access policies using user risk and sign-in risk conditions with the required grant controls
+C. Through two Conditional Access policies — one on user risk with a secure-remediation grant, one on sign-in risk requiring MFA — scoped to employees, guests excluded, starting in report-only mode
 
 D. Through Defender for Office 365 alert policies that email the user a password-reset link
 
@@ -516,7 +516,7 @@ D. Attack simulation reports for adoption; Threat Explorer for service health
 
 **1. C** — Sign-in page branding (logo, background, help-desk information) is Company branding in the Microsoft Entra admin center under Identity → User experiences. Org settings themes affect the Microsoft 365 app experience, SharePoint themes affect sites, and the Teams store customization affects the Teams app catalog — none of them brand the Entra sign-in page.
 
-**2. D** — A custom domain cannot be removed while any user, group, or object still references it in a UPN, email, or proxy address; those references must first move to another domain (typically the .onmicrosoft.com domain). There is no grace period or support-ticket requirement.
+**2. D** — Rebranding employee UPNs is not enough: a custom domain cannot be removed while any object — shared mailbox, group, or service account — still references it in a UPN, email, or proxy address. Hunt down those leftovers and move them to another domain first. There is no grace period or support-ticket requirement.
 
 **3. D** — Release preferences in the organization profile keep the organization on Standard release while enrolling selected users in Frontier for early validation. The Office Deployment Tool controls Office app update channels, not service feature rollout; Conditional Access and Message center preferences do not change feature release rings.
 
@@ -546,7 +546,7 @@ D. Attack simulation reports for adoption; Threat Explorer for service health
 
 **16. C** — Graph PowerShell creates users with New-MgUser; its Boolean parameters are switches, so -AccountEnabled takes no separate value (write -AccountEnabled or -AccountEnabled:$true; use -AccountEnabled:$false to disable). Option D is incomplete: it omits the required -UserPrincipalName, -MailNickname and -PasswordProfile. MSOnline (New-MsolUser) and AzureAD (New-AzureADUser) are retired modules shown as distractors.
 
-**17. C** — The Authentication methods policy in the Entra admin center enables methods such as FIDO2/passkeys and scopes them to groups for staged rollout. Conditional Access consumes authentication methods but does not enable or scope them; the legacy per-user MFA page manages older settings.
+**17. C** — The Authentication methods policy in the Entra admin center enables passkeys/FIDO2, scopes the method to the pilot group, and carries the key restrictions: attestation enforcement plus an AAGUID allow-list of approved models is what refuses personal authenticators. Conditional Access consumes authentication methods but does not enable, scope, or restrict them; the legacy per-user MFA page manages older settings.
 
 **18. D** — Entra Password Protection rejects passwords containing entries from the global and custom banned lists at change/reset time, and the on-premises agent extends protection to AD DS password changes for hybrid users. MFA, SSPR reminders, and anti-phishing policies do not evaluate password choice.
 
@@ -556,7 +556,7 @@ D. Attack simulation reports for adoption; Threat Explorer for service health
 
 **21. D** — Report-only mode evaluates the policy against real sign-ins and records what would have happened in sign-in logs and Conditional Access insights, without enforcing anything — the supported way to measure impact before switching the policy On.
 
-**22. C** — Risk is enforced through Conditional Access: user-risk and sign-in-risk conditions with grant controls such as password change with MFA or MFA challenge, in separate Conditional Access policies for user risk and sign-in risk — do not combine both conditions in one policy. The legacy ID Protection risk-policy blades were retired (October 1, 2026) and are a distractor; PIM governs privileged activation, not user risk remediation.
+**22. C** — Risk is enforced through Conditional Access: user-risk and sign-in-risk conditions with grant controls such as password change with MFA or MFA challenge, in separate policies for user risk and sign-in risk — do not combine both conditions in one policy. Scoping to employees excludes the guests, and report-only mode validates impact before enforcement. The legacy ID Protection risk-policy blades were retired (October 1, 2026) and are a distractor; PIM governs privileged activation, not user risk remediation.
 
 **23. A** — Authentication strengths let a Conditional Access policy require a phishing-resistant strength (passkeys/FIDO2, certificate-based authentication, Windows Hello for Business) for administrator roles, excluding weaker methods such as SMS and voice. Sign-in frequency and device conditions do not control method strength.
 
