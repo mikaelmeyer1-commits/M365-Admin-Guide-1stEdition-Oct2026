@@ -1,5 +1,5 @@
 # Chapter 8 — Microsoft Teams Administration
-## Hands-on Lab: Meeting policy, app blocking, shared channel pilot
+## Hands-on Lab: Executive meeting protection, app blocking, and shared channels
 
 **Scenario:** Contoso IT wants executives' meetings protected, a distraction app blocked everywhere, and a shared channel pilot enabled.
 
@@ -18,6 +18,7 @@
   Get-CsOnlineUser -Identity exec@contoso.com | Select-Object TeamsMeetingPolicy
   ```
 - [ ] Cross-check in the admin center under **Meetings → Meeting policies** that "Exec Meetings" shows recording and transcription on
+- [ ] Set Copilot for the policy (`Set-CsTeamsMeetingPolicy -Identity "Exec Meetings" -Copilot EnabledWithTranscriptDefaultOn`), verify with `Get-CsTeamsMeetingPolicy`, then schedule a test meeting as the executive user and confirm Copilot and transcription behave as the policy says — the value is an organizer default, not a hard block
 
 ### Part B — Block a third-party app tenant-wide
 

@@ -32,6 +32,7 @@
   New-Label -Name "Confidential_Lab" -DisplayName "Confidential" `
     -Tooltip "Use for internal business information" `
     -EncryptionEnabled $true -EncryptionPromptUser $false `
+    -EncryptionProtectionType Template `
     -EncryptionRightsDefinitions "contoso.com:VIEW,EDIT,PRINT" `
     -ContentType File,Email
 
@@ -67,6 +68,8 @@ New-DlpComplianceRule -Policy "Block-CreditCards-SP-OD" `
   -BlockAccess $true -NotifyUser SiteAdmin,LastModifier `
   -GenerateIncidentReport Admin -IncidentReportContent All
 ```
+
+(Confirm the notification and incident-report values against `Get-Help New-DlpComplianceRule` in your tenant before production use; the portal lab above is the reference behavior.)
 
 ### Part 5 — Test
 

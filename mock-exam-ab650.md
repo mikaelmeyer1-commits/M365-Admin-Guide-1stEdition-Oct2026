@@ -14,7 +14,7 @@ A. Microsoft 365 admin center → Settings → Org settings → Organization pro
 
 B. SharePoint admin center → Settings → Custom themes, applied to the tenant root site collection
 
-C. Microsoft Entra admin center → Identity → User experiences → Company branding, by creating a branding configuration
+C. Microsoft Entra admin center → Entra ID → Custom Branding, by creating a branding configuration
 
 D. Microsoft Teams admin center → Teams apps → Customize store, by uploading the company logo
 
@@ -24,29 +24,29 @@ A. The domain was verified less than 30 days ago and is still inside its verific
 
 B. Only the Global Administrator who originally added the domain is allowed to remove it
 
-C. Custom domains can only be removed by Microsoft Support after a service request is opened
+C. Custom domains can only be removed by Microsoft Support after a service request is opened and the tenant's MX records are deleted first
 
-D. A shared mailbox, distribution group, or other object still carries fabrikam.com in a proxy address, even though no employee sign-in uses it
+D. An object such as a shared mailbox still carries fabrikam.com in a proxy address
 
 **3.** A company wants its whole organization to stay on Standard release for Microsoft 365 service features, while a 40-person pilot group receives eligible new features early through Frontier for validation. What should the administrator configure?
 
-A. The Office Deployment Tool, with the pilot group's devices moved to the Current Channel (Preview)
+A. The Office Deployment Tool, with the pilot group's devices moved to the Current Channel (Preview) update ring
 
 B. A Conditional Access policy that targets the pilot group and the Microsoft 365 cloud apps
 
 C. The Message center preferences, subscribing the pilot group to early feature announcements
 
-D. Release preferences in the organization profile: Standard release for the organization, with the pilot users enrolled in Frontier
+D. Release preferences: Standard for the organization, pilot users enrolled in Frontier
 
-**4.** A retail chain hires 250 seasonal frontline associates each spring and releases them each autumn. HR maintains a security group of current associates, and IT wants Microsoft 365 F3 licenses to follow group membership automatically — granted on join, removed on leave. What should you configure?
+**4.** A partner's project manager must appear in the address list and receive distribution-group mail, but must never sign in to the tenant. Which object fits?
 
-A. A dynamic membership rule that assigns licenses directly to each user object based on department
+A. A guest user (B2B) with sign-in blocked by a Conditional Access policy scoped to the partner tenant
 
-B. Group-based licensing: assign the F3 license to the security group so membership controls assignment
+B. A directory/mail contact: address-listed and group-addressable, with no sign-in identity
 
-C. An access package in entitlement management that includes the F3 license as a resource role
+C. A shared mailbox with external forwarding enabled to the partner's address
 
-D. A nightly script using the MSOnline module's license cmdlets to reconcile group membership
+D. A cloud-only user account with the partner's email as its user principal name
 
 **5.** Finance asks how the tenant will pay for usage-billed AI experiences such as Cowork, which are not covered by the per-user Copilot seat license alone. Which statement is correct?
 
@@ -54,9 +54,9 @@ A. Usage requires purchasing a separate Microsoft 365 tenant dedicated to AI wor
 
 B. Usage is included free with every Microsoft 365 E3 license once the tenant enables Frontier
 
-C. Usage is billed per mailbox through the Exchange Online pay-as-you-go meter in the billing portal
+C. Usage is billed per mailbox through the Exchange Online pay-as-you-go meter in the billing portal, invoiced monthly in arrears
 
-D. Usage is metered in Copilot Credits under usage-based billing, governed by spending policies in Copilot > Cost Management
+D. Usage is metered in Copilot Credits, governed by spending policies in Cost Management
 
 **6.** An administrator is comparing AI licenses for three needs: (1) Graph-grounded Copilot for employees, (2) tenant-wide governance and registry for agents, and (3) building custom agents in Copilot Studio. Which mapping is correct?
 
@@ -70,41 +70,41 @@ D. All three needs are covered by a single Microsoft 365 Business Standard licen
 
 **7.** A SharePoint site collection was deleted by mistake nine days ago. The tenant uses Microsoft 365 Backup with a backup policy covering the site. Which statement about recovery is correct?
 
-A. Backup restore points for SharePoint are weekly only, so the site can only be recovered to last Sunday
+A. Backup restore points for SharePoint are weekly only, so the site can only be recovered to last Sunday's point
 
 B. Microsoft 365 Backup is billed per user per month, and restores require a support ticket
 
 C. Deleted site collections cannot be restored from Backup; only individual files can
 
-D. SharePoint/OneDrive restore points are frequent (10-minute points for full restores within the trailing 14 days, weekly points beyond), and billing is consumption-based per GiB of protected content
+D. Restore points are frequent in the trailing 14 days (weekly beyond); billing is per GiB protected
 
 **8.** Branch-office users report slow Microsoft 365 performance. The administrator wants Microsoft's own view of network connectivity quality and any active service incident before blaming the local ISP. Where should they look first?
 
 A. The Microsoft 365 roadmap, filtered to networking features in development
 
-B. The SharePoint admin center's site performance report for the branch's team sites
+B. The SharePoint admin center's site performance report, which ranks branch team sites by page-load time and search latency
 
 C. The Entra sign-in logs, filtered to failed sign-ins from the branch office
 
-D. Microsoft 365 admin center → Health → Service health for incidents, and the network connectivity insights for location-level connectivity quality
+D. Health → Service health for incidents, plus network connectivity insights by location
 
 **9.** A support team needs a shared mailbox, support@contoso.com, that five technicians open from their own Outlook profiles. Which statement is correct?
 
-A. The shared mailbox needs its own Microsoft 365 license and password, shared among the five technicians
+A. The shared mailbox needs its own Microsoft 365 license and a password shared among the five technicians, rotated monthly
 
 B. Each technician needs a separate mailbox, with forwarding rules copying mail to all five
 
-C. A shared mailbox does not require its own license (within size limits) and users access it with their own credentials through delegated permissions; direct sign-in to the shared account stays blocked
+C. No license of its own within size limits; technicians use delegated access with their own credentials
 
 D. Shared mailboxes can only be created with the retired MSOnline module in PowerShell
 
-**10.** Legal requires that Copilot in Teams meetings must not produce AI-generated notes from meeting transcripts for meetings organized by a specific group of executives, while other employees keep the feature. What is the correct control surface?
+**10.** Legal wants Copilot in Teams meetings organized by a specific group of executives to be **off by default**, while other employees keep the feature. What is the correct control surface — and its limit?
 
 A. Delete the executives' meeting recordings from OneDrive after every meeting
 
-B. A Teams meeting policy assigned to the executives that turns Copilot (and intelligent recap) off for their meetings
+B. A Teams meeting policy for the executives setting Copilot's default to Off (a default, not a hard block)
 
-C. A Conditional Access policy blocking the Teams cloud app for the executives
+C. A Conditional Access policy blocking the Teams cloud app for the executives during meeting hours only
 
 D. A retention label that deletes meeting transcripts after one day
 
@@ -112,7 +112,7 @@ D. A retention label that deletes meeting transcripts after one day
 
 A. Restricted Content Discovery, set per site in the SharePoint admin center
 
-B. Deleting the site's search index entry with a robots.txt file
+B. Excluding the site from the search index with a crawl rule in the SharePoint admin center
 
 C. Moving the site to a different tenant with Multi-Geo licensing
 
@@ -124,9 +124,9 @@ A. Enable anonymous sharing links tenant-wide and email the links to partner sta
 
 B. Create full member accounts for partner staff with passwords managed by Contoso
 
-C. Publish the site to the internet and rely on obscurity of the URL
+C. Share the site with Anyone links that expire after 30 days, sent to partner staff by email
 
-D. Use Microsoft Entra B2B guest invitations with cross-tenant access settings scoped to the partner tenant
+D. Entra B2B guest invitations with cross-tenant access settings scoped to the partner
 
 **13.** HR wants a group whose membership automatically contains every enabled user in the Sales department, updating itself as people join or leave. Which group configuration achieves this?
 
@@ -144,9 +144,9 @@ A. Permanent active assignment of Exchange Administrator to each engineer
 
 B. A shared break-glass account whose password is stored in a team vault
 
-C. Privileged Identity Management: eligible assignment with just-in-time activation, MFA, justification, and maximum duration
+C. PIM eligible assignment with just-in-time activation, MFA, and justification
 
-D. Access reviews every 90 days over the engineers' permanent assignments
+D. Access reviews every 90 days over the engineers' permanent assignments, with manager attestation
 
 **15.** Regional help-desk staff must reset passwords and manage users only for their own region's population, without tenant-wide user administration rights. Which Entra feature scopes their administration?
 
@@ -164,17 +164,17 @@ A. `New-MsolUser -UserPrincipalName $row.UPN -Password $row.Password` in a loop 
 
 B. `New-AzureADUser -DisplayName $row.Name -AccountEnabled $true` in a loop — the AzureAD module
 
-C. `New-MgUser -DisplayName $row.Name -UserPrincipalName $row.UPN -MailNickname $row.Nickname -AccountEnabled:$true -PasswordProfile $PasswordProfile` in a loop
+C. `New-MgUser -DisplayName $row.Name -UserPrincipalName $row.UPN -MailNickname $row.Nickname -AccountEnabled:$true -PasswordProfile $PP`
 
-D. `New-MgUser -DisplayName $row.Name -AccountEnabled` with no value, because Graph boolean parameters are switches
+D. `New-MgUser -DisplayName $row.Name -AccountEnabled` with no value or password profile, because Graph booleans are switches
 
 **17.** A bank pilots passkeys for its 60 treasury staff. Only company-issued FIDO2 keys with attestation may register, personal authenticators must be refused, and the pilot must not enable the method for anyone else. Where is this configured?
 
-A. Conditional Access, by creating a policy that enables the authentication method for the treasury group
+A. Conditional Access, by creating a policy that enables the passkey method only for the treasury group at sign-in
 
 B. The legacy per-user MFA page, by checking FIDO2 for each treasury user
 
-C. The Authentication methods policy in the Microsoft Entra admin center, scoping the passkey (FIDO2) method to the treasury group and enforcing attestation with an allow-list of approved key models (AAGUIDs)
+C. The Authentication methods policy: passkey (FIDO2) scoped to treasury, attestation with an AAGUID allow-list
 
 D. The Microsoft 365 admin center's Org settings, under Security & Privacy
 
@@ -190,9 +190,9 @@ D. Microsoft Entra Password Protection with a custom banned password list
 
 **19.** A hybrid organization wants users to reset forgotten passwords themselves in the cloud, requiring two verification methods, with the new password written back to on-premises AD. What is required?
 
-A. SSPR enabled for all users, number of methods required to reset set to 2, and password writeback enabled in Entra Connect or Cloud Sync
+A. SSPR for all users, two methods required to reset, password writeback enabled
 
-B. SSPR enabled for administrators only, one method required, and password hash sync disabled
+B. SSPR enabled for administrators only, one method required, and password hash synchronization disabled tenant-wide
 
 C. Temporary Access Pass issued to every user as their permanent reset method
 
@@ -200,9 +200,9 @@ D. Security defaults enabled, which automatically provides two-method SSPR with 
 
 **20.** A user reports they cannot sign in. The administrator opens the Entra sign-in logs and finds the failed attempts with an error code and a Conditional Access result of failure. What is the best next step?
 
-A. Reset the user's password immediately, since all sign-in failures are credential problems
+A. Reset the user's password immediately and revoke sessions, since sign-in failures are credential problems
 
-B. Read the failure reason and the Conditional Access policy evaluation details in the sign-in log entry to identify which policy or condition blocked the sign-in
+B. Read the failure reason and Conditional Access evaluation in the sign-in log entry
 
 C. Delete and recreate the user account to clear the corrupted sign-in state
 
@@ -220,11 +220,11 @@ D. Enable the policy in report-only mode and review sign-in logs and Conditional
 
 **22.** After a credential-stuffing wave, a retailer wants two controls live within a week: employees at high user risk must complete secure remediation before accessing apps, and any sign-in at medium-or-higher sign-in risk must pass MFA — while 3,000 guest users from partner firms stay out of scope and the policies run in report-only mode for the first 48 hours. How is this enforced?
 
-A. Through the legacy ID Protection risk-policy blades, which remain the enforcement surface
+A. Through the legacy ID Protection risk-policy blades, which remain the enforcement surface for user risk
 
 B. Through Privileged Identity Management activation settings for all users
 
-C. Through two Conditional Access policies — one on user risk with a secure-remediation grant, one on sign-in risk requiring MFA — scoped to employees, guests excluded, starting in report-only mode
+C. Two Conditional Access policies: user risk with secure remediation, sign-in risk requiring MFA
 
 D. Through Defender for Office 365 alert policies that email the user a password-reset link
 
@@ -240,7 +240,7 @@ D. The device platform condition, limited to Windows and macOS
 
 **24.** Executives are being impersonated in email from look-alike domains. Which Defender for Office 365 control specifically targets user and domain impersonation?
 
-A. Safe Attachments dynamic delivery for messages with attachments
+A. Safe Attachments dynamic delivery, which detonates attachments from look-alike domains before delivery
 
 B. Outbound spam policies limiting external recipients per hour
 
@@ -270,19 +270,19 @@ D. Attack simulation training, with a credential-harvest payload and training as
 
 **27.** A Purview DLP policy must prevent Copilot from using documents containing credit card numbers when generating responses, without blocking users from opening those documents themselves. Which statement is correct?
 
-A. DLP policies cannot reach Copilot interactions; only sensitivity labels apply
+A. DLP policies cannot reach Copilot interactions at all; only sensitivity label encryption can bound Copilot grounding
 
 B. The documents must be deleted from SharePoint before Copilot can be governed
 
-C. Apply (or auto-apply) a sensitivity label to those documents and use a Purview DLP policy at the Microsoft Copilot, Copilot Chat, and Cowork location with the Sensitivity labels condition and the Prevent Copilot from processing content action; users keep normal access to the documents, though an excluded item may still appear in citations
+C. A Purview DLP policy at the Copilot location, Sensitivity labels condition, Prevent Copilot from processing content
 
 D. Conditional Access must block the Copilot cloud app for all users
 
 **28.** A sensitivity label encrypts documents and restricts them to the Legal group. What happens when a non-Legal user asks Copilot about a labeled document they cannot open?
 
-A. Copilot summarizes it anyway, because grounding bypasses document permissions
+A. Copilot summarizes it anyway, because grounding runs under a service identity that bypasses document permissions
 
-B. The label's protection bounds Copilot as it bounds the user: content the user cannot open does not feed their Copilot answers
+B. The label bounds Copilot as it bounds the user: unopenable content does not feed answers
 
 C. Copilot emails the document owner to request access on the user's behalf
 
@@ -290,21 +290,21 @@ D. The label is stripped during indexing so search and Copilot work normally
 
 **29.** Finance records must be kept for seven years and then disposed of with a review, even if users try to delete them earlier. Which Purview capability fits?
 
-A. Retention labels with a seven-year retention period and disposition review, published to the relevant locations
+A. Retention labels (7 years, disposition review) applied via auto-apply or default label
 
 B. A DLP policy that blocks deletion of files containing financial data
 
 C. SharePoint versioning with a minimum of 500 major versions
 
-D. Litigation hold on every mailbox, applied manually each quarter
+D. Litigation hold on every mailbox and SharePoint site, reviewed manually each quarter by Legal
 
 **30.** The compliance team wants one-click Purview policies that detect sensitive information users paste into third-party AI sites and flag risky AI usage. Where do these live?
 
 A. Defender for Cloud Apps session policies for unmanaged devices
 
-B. DSPM for AI in Microsoft Purview, with its one-click DLP and insider-risk policies for AI interactions
+B. Purview DSPM (DSPM for AI (classic) one-click DLP and insider-risk policies)
 
-C. The Microsoft 365 admin center's Copilot > Settings > Data access tab
+C. The Microsoft 365 admin center's Copilot → Settings → Data access tab, under third-party AI sites
 
 D. Entra Identity Protection risk detections for AI applications
 
@@ -330,31 +330,31 @@ D. Billing Administrator, which covers purchases, subscriptions, and billing wit
 
 **33.** Leadership wants Copilot licenses assigned to all 2,000 employees next week. The tenant has years of overshared SharePoint sites. What is the correct rollout sequence?
 
-A. Assign all licenses first; Copilot's permission model makes oversharing irrelevant
+A. Assign all licenses first; Copilot's permission model makes oversharing irrelevant to grounding results
 
 B. Delete every site shared with "Everyone except external users" without review
 
 C. Enable Restricted SharePoint Search permanently as the long-term governance model
 
-D. Discover oversharing with data access governance reports, remediate the worst sites, pilot with a group, then expand
+D. Discover oversharing, remediate the worst sites, pilot with a group, then expand
 
 **34.** A tenant enabled Restricted SharePoint Search last year as a temporary Copilot guardrail. What must the administrator know about its status in December 2026?
 
 A. It is the recommended permanent control and now supports 1,000 sites
 
-B. It was renamed Restricted Content Discovery and existing lists migrated automatically
+B. It was renamed Restricted Content Discovery and existing allow-lists migrated automatically to per-site settings
 
-C. It is being retired in favor of Restricted Content Discovery: new enablement has been blocked since July 31, 2026, and Microsoft directs new discoverability decisions to Restricted Content Discovery
+C. It is retiring: new enablement blocked since July 31, 2026; use Restricted Content Discovery
 
 D. It now also governs Teams chat and email grounding by default
 
 **35.** A regulated tenant wants Copilot work-data answers to stay inside the tenant boundary, while casual web-mode chat may still use the public web. Which control and setting achieve this?
 
-A. Copilot > Settings > Data access, turning web search off for all modes
+A. Copilot → Settings → Data access, turning web search off for all modes
 
-B. The "Allow web search in Copilot" policy in the Cloud Policy service, set to disabled in work mode and enabled in web mode and Copilot Chat
+B. "Allow web search in Copilot" (Cloud Policy): disabled in work mode, enabled in web mode/Chat
 
-C. A Conditional Access policy blocking the Bing cloud app for licensed users
+C. A Conditional Access policy blocking the Bing cloud app for licensed users in work mode
 
 D. A DLP policy that blocks prompts containing URLs
 
@@ -370,9 +370,9 @@ D. Copilot Search replaces Microsoft Search and must be enabled per site collect
 
 **37.** Employees have been buying Copilot subscriptions themselves with corporate cards, creating unmanaged licenses. Which tenant setting stops self-service purchases?
 
-A. The self-service trials and purchases setting for Microsoft 365 Copilot (Settings > Org settings > Services), set to Do not allow
+A. Self-service trials and purchases for Copilot (Org settings → Services), set to Do not allow
 
-B. A Conditional Access policy blocking the Microsoft Store cloud app
+B. A Conditional Access policy blocking the Microsoft Store and Copilot purchase cloud apps for all users
 
 C. Removing all users' credit cards from their Microsoft accounts
 
@@ -392,39 +392,39 @@ D. In the Entra company branding configuration, as footer text
 
 A. Pinning requires a Frontier release preference for every user
 
-B. The Copilot app must also be allowed by app permission policies (or app-centric management); a pin alone does nothing if the app is blocked
+B. The app must also be allowed by app permission policies; a pin alone does nothing if blocked
 
 C. Users need a separate Copilot Search license before the app can be pinned
 
-D. Teams setup policies only apply after users reinstall the Teams client
+D. Teams setup policies only apply after users reinstall the Teams client and clear its local cache
 
 **40.** A pilot group uses Cowork under a spending policy. The pilot ends and access must be revoked for those users without affecting their Copilot seat licenses. What does the administrator do?
 
-A. Remove the users' Microsoft 365 Copilot licenses in the admin center
+A. Remove the users' Microsoft 365 Copilot licenses in the admin center under Billing → Licenses
 
-B. Block the Cowork agent in Agents > All agents for the whole tenant
+B. Block the Cowork agent in Agents → All agents for the whole tenant
 
 C. Set the tenant's release preference back to Standard release
 
-D. Remove the users from every spending policy that selects Cowork, since the policy is also the access control
+D. Remove the users from every spending policy that selects Cowork
 
 **41.** The tenant is offered Copilot models from a third-party AI provider operating as a Microsoft subprocessor. The CISO wants the provider allowed for the Research group only. Which statement describes the control?
 
 A. Third-party providers are all-or-nothing tenant-wide and cannot be scoped
 
-B. Provider availability is controlled per user or group (everyone, nobody, or specific users/groups) under the AI providers settings
+B. Provider availability is scoped per user/group under the AI providers settings
 
 C. Each user enables third-party models in their own Copilot app settings
 
-D. Third-party models require a separate tenant with its own Entra directory
+D. Third-party models require a separate tenant with its own Entra directory and Copilot licenses
 
 **42.** A Copilot connector indexes the company's ticketing system so Copilot can answer from ticket content. A user asks about a ticket they have no permission to see at the source. What should happen?
 
-A. Copilot answers from the ticket, because indexing copies content into the tenant
+A. Copilot answers from the ticket, because indexing copies content into the tenant without its source ACLs
 
 B. Copilot shows the ticket title only, as a teaser for access requests
 
-C. The connector content is indexed with its permissions (the connector is configured to honor source permissions), so Copilot and search only surface it to people who could already see it at the source
+C. Connector content is indexed with source permissions; only people who could see it at source see it
 
 D. The ticket is emailed to the user with a sensitivity label applied
 
@@ -450,9 +450,9 @@ D. Sharing the sponsor's credentials with the agent through a vault
 
 **45.** The agent registry shows several agents with no owner after their creators left the company. Why does Agent 365 surface ownerless agents, and what is the correct response?
 
-A. Ownerless agents are automatically deleted after 24 hours; no action is needed
+A. Ownerless agents are automatically deleted after 24 hours by the registry; no administrator action is needed
 
-B. Ownerless agents are the agent equivalent of orphaned service accounts: assign an accountable owner or block/remove the agent
+B. They are orphaned-account equivalents: assign an accountable owner or block/remove them
 
 C. Ownerless agents inherit the Global Administrator's permissions until claimed
 
@@ -460,19 +460,19 @@ D. Ownerless agents only appear in tenants without Copilot licenses
 
 **46.** An employee shared an Agent Builder "find everyone's salaries" agent with the entire organization. Which control, set beforehand, would have prevented org-wide sharing, and where does it live?
 
-A. Deleting the employee's Copilot license after the fact
+A. A DLP policy blocking agents whose names contain salary-related sensitive information types
 
 B. A retention label on the agent's SharePoint site
 
 C. The Teams meeting policy for the employee's department
 
-D. The org-wide sharing control under Agents > Settings > Sharing, set to specific users/groups or No users
+D. Agents → Settings → Sharing, set to specific users/groups or No users
 
 **47.** An agent submitted for org-wide publishing is waiting in the registry, and a different agent is actively misbehaving in production. Which registry actions match each situation?
 
-A. Publish (approve) or reject the submission in the Requests tab; block the misbehaving agent in Agents > All agents
+A. Approve or reject in the Requests tab; block the misbehaving agent in All agents
 
-B. Delete both agents immediately; the registry has no review workflow
+B. Delete both agents immediately from the registry; there is no review workflow for submissions
 
 C. Email the agent creators and wait for them to unpublish voluntarily
 
@@ -482,17 +482,17 @@ D. Disable Copilot tenant-wide until both agents are reviewed
 
 A. The Cloud Policy web-search setting, requiring a Copilot license
 
-B. The MCP firewall in Microsoft Entra Global Secure Access (preview), requiring an Entra Internet Access license and TLS inspection; it sees remote MCP servers over streamable HTTP/SSE, not local stdio servers
+B. The MCP firewall in Entra Global Secure Access (preview), with Entra Internet Access and TLS inspection
 
-C. Safe Links policies in Defender for Office 365, requiring Plan 2
+C. Safe Links policies in Defender for Office 365, requiring Plan 2 and TLS inspection at the gateway
 
 D. SharePoint Advanced Management, requiring a Copilot license per user
 
 **49.** Finance wants monthly visibility into Copilot Credit consumption by group, with alerts before limits are hit. Which surface provides this?
 
-A. The Entra sign-in logs, filtered to Copilot service principals
+A. The Entra sign-in logs, filtered to Copilot service principals and exported monthly to Finance
 
-B. Copilot > Cost Management, with spending-policy limits, alert recipients, and consumption reporting
+B. Copilot → Cost Management: spending limits, alerts, consumption reporting
 
 C. The SharePoint admin center's storage metrics page
 
@@ -500,9 +500,9 @@ D. Viva Insights sentiment analysis for the Finance department
 
 **50.** Leadership asks two questions: are employees actually adopting Copilot, and is Copilot service health affecting them? Which pairing of surfaces answers both?
 
-A. Reports > Usage > Microsoft Copilot (and the Copilot Dashboard in Viva Insights) for adoption; Health > Service health for service incidents
+A. Reports → Usage → Microsoft Copilot / Copilot Dashboard for adoption; Service health for incidents
 
-B. The Entra audit log for adoption; the Message center for live incidents
+B. The Entra audit log filtered to Copilot sign-ins for adoption; the Message center for live incidents
 
 C. DSPM for AI activity explorer for adoption; the roadmap for service health
 
@@ -514,15 +514,15 @@ D. Attack simulation reports for adoption; Threat Explorer for service health
 
 ## Answer key and explanations
 
-**1. C** — Sign-in page branding (logo, background, help-desk information) is Company branding in the Microsoft Entra admin center under Identity → User experiences. Org settings themes affect the Microsoft 365 app experience, SharePoint themes affect sites, and the Teams store customization affects the Teams app catalog — none of them brand the Entra sign-in page.
+**1. C** — Sign-in page branding (logo, background, help-desk information) is Company branding in the Microsoft Entra admin center under Entra ID → Custom Branding. Org settings themes affect the Microsoft 365 app experience, SharePoint themes affect sites, and the Teams store customization affects the Teams app catalog — none of them brand the Entra sign-in page.
 
 **2. D** — Rebranding employee UPNs is not enough: a custom domain cannot be removed while any object — shared mailbox, group, or service account — still references it in a UPN, email, or proxy address. Hunt down those leftovers and move them to another domain first. There is no grace period or support-ticket requirement.
 
-**3. D** — Release preferences in the organization profile keep the organization on Standard release while enrolling selected users in Frontier for early validation. The Office Deployment Tool controls Office app update channels, not service feature rollout; Conditional Access and Message center preferences do not change feature release rings.
+**3. D** — Standard release in the organization profile (Settings → Org settings → Organization profile → Release preferences); Frontier enrollment for the pilot group (Copilot → Settings → View all → Copilot Frontier, or the unified Release preferences experience where your tenant shows it), for early validation. The Office Deployment Tool controls Office app update channels, not service feature rollout; Conditional Access and Message center preferences do not change feature release rings.
 
-**4. B** — Group-based licensing attaches the license to a security group; membership controls assignment and removal, with per-user errors visible in the group's license status. Access packages govern resource access, not license assignment, and the MSOnline module is retired — a distractor, not a tool.
+**4. B** — A directory contact (mail-enabled as an Exchange mail contact) represents an external person in the address list who can receive group mail but never signs in and needs no license or mailbox. A guest user is a real sign-in identity — use it only when the person must authenticate. Graph exposes organizational contacts read-only (`Get-MgContact`); create them in the admin center or with `New-MailContact`.
 
-**5. D** — Usage-billed experiences such as Cowork consume Copilot Credits under usage-based billing, governed by spending policies (scope, services, limits, alerts, billing method) in Copilot > Cost Management. The seat license alone does not meter or cap this consumption.
+**5. D** — Usage-billed experiences such as Cowork consume Copilot Credits under usage-based billing, governed by spending policies (scope, services, limits, alerts, billing method) in Copilot → Cost Management. The seat license alone does not meter or cap this consumption.
 
 **6. C** — Microsoft 365 Copilot is the per-user Graph-grounded experience; Agent 365 is the agent governance/registry control plane; Copilot Studio licensing covers building custom agents. Copilot Chat included with Microsoft 365 is web-grounded and does not reach work data through Graph.
 
@@ -532,7 +532,7 @@ D. Attack simulation reports for adoption; Threat Explorer for service health
 
 **9. C** — Shared mailboxes do not need their own license within size limits; technicians access them with their own credentials via delegated permissions (Full Access/Send As), and the shared account's direct sign-in remains blocked. Sharing one password among five people is exactly what delegation exists to avoid.
 
-**10. B** — Copilot in Teams meetings is governed through the organizer's Teams meeting policy, so executives' meetings can be excluded while others keep the feature. Turning transcription off alone is no longer sufficient: intelligent recap can generate an AI summary without a saved transcript, so Copilot/recap must be off in the organizer's meeting policy. Deleting recordings after the fact is not a control, and blocking Teams entirely or deleting transcripts by retention does not match the requirement.
+**10. B** — Copilot in Teams meetings is governed through the organizer's Teams meeting policy, so executives' meetings can be excluded while others keep the feature. Turning transcription off alone is no longer sufficient: intelligent recap can generate an AI summary without a saved transcript, so the organizer's meeting policy sets Copilot's default to Off — a default, not a hard block: the organizer can still turn it on per meeting, so a legal hard block needs instruction or license removal on top. Deleting recordings after the fact is not a control, and blocking Teams entirely or deleting transcripts by retention does not match the requirement.
 
 **11. A** — Restricted Content Discovery (SharePoint Advanced Management) is the per-site scalpel: the site stays shared and usable, but its content is blocked from organization-wide search and Copilot answers unless the user owns it or recently interacted with it; site-scoped search and open-document experiences are unaffected, and propagation takes time. It does not change the sharing model.
 
@@ -566,7 +566,7 @@ D. Attack simulation reports for adoption; Threat Explorer for service health
 
 **26. D** — Attack simulation training runs simulated phishing (including credential-harvest payloads), measures user actions, and assigns training automatically. Threat Explorer and AIR investigate real threats; the Submissions portal handles user-reported messages.
 
-**27. C** — At the Copilot DLP location, sensitive information types govern prompt text (blocking external web search or, in preview, the prompt response); excluding files and emails from Copilot processing is done with the Sensitivity labels condition, so label the card-number documents (auto-labeling can find them by SIT) and prevent Copilot from processing that label. Direct user access continues. Blocking the Copilot app or deleting content overshoots the requirement.
+**27. C** — At the Copilot DLP location, sensitive information types govern prompt text (blocking external web search or, in preview, the prompt response); excluding files and emails from Copilot processing is done with the Sensitivity labels condition, so label the card-number documents (auto-labeling can find them by SIT) and prevent Copilot from processing that label. Direct user access continues, though an excluded item may still appear in citations. Blocking the Copilot app or deleting content overshoots the requirement.
 
 **28. B** — Copilot grounding respects permissions and label protection: content a user cannot open does not feed their answers, and encryption/restriction labels bound what Copilot can do with labeled content. Indexing does not strip labels, and Copilot does not request access on the user's behalf.
 
@@ -582,11 +582,11 @@ D. Attack simulation reports for adoption; Threat Explorer for service health
 
 **34. C** — Restricted SharePoint Search is retiring in favor of Restricted Content Discovery: new enablement blocked since July 31, 2026. It was never renamed or auto-migrated, and its allow-list capped at 100 sites.
 
-**35. B** — Web grounding is governed by the "Allow web search in Copilot" policy in the Cloud Policy service for Microsoft 365 (config.office.com, also surfaced through Intune) — the notable control outside Copilot > Settings — with a work-mode-off/web-mode-on middle path. Note the sovereign-cloud default: web search is off by default in GCC and DoD tenants.
+**35. B** — Web grounding is governed by the "Allow web search in Copilot" policy in the Cloud Policy service for Microsoft 365 (config.office.com, also surfaced through Intune) — the notable control outside Copilot → Settings — with a work-mode-off/web-mode-on middle path. Note the sovereign-cloud default: web search is off by default in GCC and DoD tenants.
 
 **36. C** — Microsoft 365 Copilot Search needs no separate setup: licensed users find it in the Copilot app, searching across Microsoft 365 and connected data, and administrators tune it with bookmarks and connectors. It is not a per-site-collection feature or a Frontier-only preview.
 
-**37. A** — Self-service purchases are controlled per product under Settings > Org settings > Services > Self-service trials and purchases; setting Microsoft 365 Copilot to Do not allow stops employees from buying unmanaged Copilot subscriptions (allow up to 72 hours for the policy to take effect). App permission policies govern app availability, not purchasing.
+**37. A** — Self-service purchases are controlled per product under Settings → Org settings → Services → Self-service trials and purchases; setting Microsoft 365 Copilot to Do not allow stops employees from buying unmanaged Copilot subscriptions (allow up to 72 hours for the policy to take effect). App permission policies govern app availability, not purchasing.
 
 **38. C** — Tenant Copilot settings (the AI Administrator surface in the Microsoft 365 admin center) hold the custom AI disclaimer (with a link to the company AI policy) and the image generation control. Company branding covers sign-in pages, and Purview information protection governs labels, not Copilot experience toggles.
 
@@ -604,12 +604,12 @@ D. Attack simulation reports for adoption; Threat Explorer for service health
 
 **45. B** — Ownerless agents are the agent equivalent of orphaned service accounts; Agent 365 surfaces them for ownership tracking so an administrator assigns an accountable owner or blocks/removes the agent. They are not auto-deleted and do not inherit administrator permissions.
 
-**46. D** — Agents > Settings > Sharing controls who can share Agent Builder agents with the entire organization (All users by default; Specific users or groups, or No users, when tightened). It applies to new sharing actions only and does not revoke existing access or block direct sharing with named people.
+**46. D** — Agents → Settings → Sharing controls who can share Agent Builder agents with the entire organization (All users by default; Specific users or groups, or No users, when tightened). It applies to new sharing actions only and does not revoke existing access or block direct sharing with named people.
 
-**47. A** — The registry workflow is approve/reject for org-wide publishing submissions in the Requests tab, and block as the incident-response action for a misbehaving agent in Agents > All agents — the agent equivalent of blocking a compromised user's sign-in.
+**47. A** — The registry workflow is approve/reject for org-wide publishing submissions in the Requests tab, and block as the incident-response action for a misbehaving agent in Agents → All agents — the agent equivalent of blocking a compromised user's sign-in.
 
 **48. B** — The MCP firewall in Microsoft Entra Global Secure Access (preview) inspects MCP traffic and allows/blocks by server, requires an Entra Internet Access license and TLS inspection, and sees remote MCP servers over streamable HTTP/SSE only — not local stdio servers.
 
-**49. B** — Copilot > Cost Management holds spending policies with monthly and per-user limits, alert recipients, and consumption reporting for Copilot Credits — the finance visibility surface for usage-billed AI. Sign-in logs and storage metrics do not report credit consumption.
+**49. B** — Copilot → Cost Management holds spending policies with monthly and per-user limits, alert recipients, and consumption reporting for Copilot Credits — the finance visibility surface for usage-billed AI. Sign-in logs and storage metrics do not report credit consumption.
 
-**50. A** — Adoption is measured in Reports > Usage > Microsoft Copilot and the Copilot Dashboard in Viva Insights (readiness, adoption, sentiment, impact); service incidents live in Health > Service health. The Message center announces planned change, not live incident status, and DSPM activity explorer shows AI interactions, not adoption trends.
+**50. A** — Adoption is measured in Reports → Usage → Microsoft Copilot and the Copilot Dashboard in Viva Insights (readiness, adoption, sentiment, impact); service incidents live in Health → Service health. The Message center announces planned change, not live incident status, and DSPM activity explorer shows AI interactions, not adoption trends.

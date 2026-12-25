@@ -1,5 +1,5 @@
 # Chapter 13 — Managing Devices with Microsoft Intune
-## Hands-on Lab: Windows management baseline — compliance, update ring, required app
+## Hands-on Lab: Windows compliance baseline, update ring, and required app
 
 **Goal:** Build a small but complete Windows management baseline: a compliance policy that requires BitLocker and firewall, an update ring, and a required Microsoft Store app deployment.
 

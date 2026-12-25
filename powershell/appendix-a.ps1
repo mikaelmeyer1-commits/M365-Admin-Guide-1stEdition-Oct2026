@@ -65,7 +65,7 @@ Get-MgUser -All -Property DisplayName, UserPrincipalName
 Get-MgUser -UserId "adele@contoso.com"
 
 # Create a user
-New-MgUser -DisplayName "Adele Vance" -UserPrincipalName "adele@contoso.com" -MailNickname "adele" -AccountEnabled $true -PasswordProfile @{ Password = "<strong-password>"; ForceChangePasswordNextSignIn = $true }
+New-MgUser -DisplayName "Adele Vance" -UserPrincipalName "adele@contoso.com" -MailNickname "adele" -AccountEnabled:$true -PasswordProfile @{ Password = "<strong-password>"; ForceChangePasswordNextSignIn = $true }
 
 # Disable an account
 Update-MgUser -UserId "adele@contoso.com" -AccountEnabled:$false
@@ -83,7 +83,7 @@ Get-MgUserAuthenticationMethod -UserId "adele@contoso.com"
 # (connect with Connect-Entra -Scopes "User.ReadWrite.All","UserAuthenticationMethod.Read.All"):
 #   Get-EntraUser -All
 #   Get-EntraUser -UserId "adele@contoso.com"
-#   New-EntraUser -DisplayName "Adele Vance" -UserPrincipalName "adele@contoso.com" -MailNickname "adele" -AccountEnabled $true -PasswordProfile $passwordProfile
+#   New-EntraUser -DisplayName "Adele Vance" -UserPrincipalName "adele@contoso.com" -MailNickname "adele" -AccountEnabled:$true -PasswordProfile $passwordProfile
 #   Get-EntraUserAuthenticationMethod -UserId "adele@contoso.com"
 # Note: New-EntraUser takes a password-profile object — define it first:
 #   $passwordProfile = New-Object -TypeName Microsoft.Open.AzureAD.Model.PasswordProfile
@@ -95,7 +95,7 @@ Get-MgUserAuthenticationMethod -UserId "adele@contoso.com"
 Get-MgGroup -All -Property DisplayName, GroupTypes, SecurityEnabled
 
 # Create a security group
-New-MgGroup -DisplayName "Finance" -MailEnabled:$false -SecurityEnabled $true -MailNickname "finance"
+New-MgGroup -DisplayName "Finance" -MailEnabled:$false -SecurityEnabled:$true -MailNickname "finance"
 
 # Add a member (replace the placeholder IDs with real object IDs)
 New-MgGroupMember -GroupId "<groupId>" -DirectoryObjectId "<userId>"
@@ -104,7 +104,7 @@ New-MgGroupMember -GroupId "<groupId>" -DirectoryObjectId "<userId>"
 Get-MgGroupMember -GroupId "<groupId>" -All
 
 # Create a Microsoft 365 group
-New-MgGroup -DisplayName "Project Falcon" -MailEnabled $true -SecurityEnabled:$false -MailNickname "projectfalcon" -GroupTypes @("Unified")
+New-MgGroup -DisplayName "Project Falcon" -MailEnabled:$true -SecurityEnabled:$false -MailNickname "projectfalcon" -GroupTypes @("Unified")
 
 # Assign a group owner
 New-MgGroupOwnerByRef -GroupId "<groupId>" -BodyParameter @{ "@odata.id" = "https://graph.microsoft.com/v1.0/users/<userId>" }
@@ -178,11 +178,14 @@ Set-Mailbox -Identity "exec@contoso.com" -LitigationHoldEnabled $true -Litigatio
 # Set an automatic reply
 Set-MailboxAutoReplyConfiguration -Identity "adele@contoso.com" -AutoReplyState Enabled -InternalMessage "I am away." -ExternalMessage "I am away."
 
-# Trace a message (current V2 cmdlet; the legacy Get-MessageTrace was deprecated September 1, 2025).
-# Get-MessageTraceV2 requires the Exchange Online PowerShell V3 module version 3.7.0 or later;
+# Trace a message (current V2 cmdlet, replacing the legacy Get-MessageTrace).
+# It searches up to 90 days of transport data, in windows of at most 10 days per query;
 # it returns 1,000 results by default (maximum 5,000 via -ResultSize), and older records are
 # reached by paging with -StartingRecipientAddress.
 Get-MessageTraceV2 -SenderAddress "sender@fabrikam.com" -RecipientAddress "adele@contoso.com" -StartDate (Get-Date).AddDays(-2) -EndDate (Get-Date)
+
+# Release a quarantined message to all original recipients (find it first with Get-QuarantineMessage)
+Release-QuarantineMessage -Identity <Identity> -ReleaseToAll
 
 # Detailed trace for one message
 Get-MessageTraceDetailV2 -MessageTraceId "<id>" -RecipientAddress "adele@contoso.com"
@@ -295,7 +298,7 @@ Grant-CsTeamsMessagingPolicy -Identity "adele@contoso.com" -PolicyName "Restrict
 Get-MgGroup -Filter "resourceProvisioningOptions/Any(x:x eq 'Team')" -All
 
 # Assign a phone number (Calling Plans)
-Set-CsPhoneNumberAssignment -Identity "adele@contoso.com" -PhoneNumber "+15145550123" -PhoneNumberType CallingPlan
+Set-CsPhoneNumberAssignment -Identity "adele@contoso.com" -TelephoneNumber "+15145550123" -NumberType CallingPlan
 
 # List auto attendants
 Get-CsAutoAttendant

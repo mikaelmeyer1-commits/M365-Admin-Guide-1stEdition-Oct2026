@@ -1,5 +1,5 @@
 # Chapter 17 — Power Platform and Microsoft Viva Administration
-## Hands-on Lab: Environments, data policy, orphaned flow drill, Viva roles
+## Hands-on Lab: Power Platform data policy and environment governance
 
 **Prerequisites:** A trial tenant with Power Platform access (the default environment exists in every tenant).
 
@@ -19,7 +19,7 @@
 
 - [ ] In PowerShell: `Get-AdminFlow -EnvironmentName "<default-env-id>" | Select-Object DisplayName, Owner` — inventory owners
 - [ ] Practice the takeover: `Set-AdminFlowOwnerRole` with `-RoleName CanEdit` on a test flow, assigning it to your admin account
-- [ ] Run `Get-AdminFlowAtRiskOfSuspension -EnvironmentName "<env-id>" -ApiVersion '2016-11-01'` and interpret the result
+- [ ] Run `Get-AdminFlowAtRiskOfSuspension -EnvironmentName "<env-id>"` (confirm the parameter set with `Get-Help Get-AdminFlowAtRiskOfSuspension` in your module version) and interpret the result
 
 ### Part 4 — Viva roles
 

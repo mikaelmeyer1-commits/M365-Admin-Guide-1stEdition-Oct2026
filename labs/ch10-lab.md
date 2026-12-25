@@ -1,5 +1,5 @@
 # Chapter 10 — Microsoft Defender XDR and Defender for Endpoint Operations
-## Hands-on Lab: Incident triage, Secure Score, device onboarding
+## Hands-on Lab: Incident triage, Secure Score progress, and device onboarding
 
 **Scenario:** You are a security analyst at Contoso. A simulated incident has been generated in your test tenant, the CISO wants visible Secure Score progress this week, and a new test device needs onboarding through Intune.
 

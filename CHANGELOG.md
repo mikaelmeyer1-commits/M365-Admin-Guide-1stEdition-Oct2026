@@ -1,10 +1,10 @@
 # Facts Verified Against Microsoft Learn
 
-*Last full check: December 14, 2026.*
+*Last full check: December 25, 2026.*
 
 **Book:** *Microsoft 365 Administration — The Complete Study Guide*, First Edition (December 2026), by Mikaël Meyer, BBA, MSc.
 
-Before publication, this book was audited in multiple passes against Microsoft's current official documentation on Microsoft Learn, most recently a complete review, three external audits (Mistral Vibe, Meta AI, ChatGPT), an AB-650 expansion, and three in-depth audits of that expansion on December 14, 2026, and errors were corrected in the text. The facts below are kept current: when Microsoft changes something, the row is updated in place. This changelog records the facts that were verified, so readers can see what the book's statements rest on. It is a record of work performed, not a guarantee: the documentation, not this book, is the final authority.
+Before publication, this book was audited in multiple passes against Microsoft's current official documentation on Microsoft Learn, most recently three audit rounds on December 25, 2026 (facts, commands and mocks, then editorial, companion, and publication), following a complete review, three external audits (Mistral Vibe, Meta AI, ChatGPT), and an AB-650 expansion on December 14–24, 2026; errors found were corrected in the text, and statements that could not be verified against a primary source were qualified rather than asserted. The facts below are kept current: when Microsoft changes something, the row is updated in place. This changelog records the facts that were verified, so readers can see what the book's statements rest on. It is a record of work performed, not a guarantee: the documentation, not this book, is the final authority.
 
 | Fact | Where verified | Date |
 |---|---|---|
@@ -24,8 +24,8 @@ Before publication, this book was audited in multiple passes against Microsoft's
 | Entra Connect Sync's default synchronization cycle is 30 minutes; Seamless SSO uses the AZUREADSSOACC computer account | Microsoft Learn — Microsoft Entra Connect Sync documentation | October 2026 |
 | Entra Connect Sync must run version 2.6.84.0 or later with application-based authentication by April 7, 2027, after which synchronization stops | Microsoft Learn — Microsoft Entra Connect Sync documentation | October 19, 2026 |
 | Cloud Sync synchronization occurs every two minutes (it is a provisioning service, not a scheduled delta engine like Connect Sync's 30-minute cycle) | Microsoft Learn — Microsoft Entra Cloud Sync documentation | December 14, 2026 |
-| The legacy `Get-MessageTrace` cmdlets were deprecated September 1, 2025; the V2 cmdlets are the current tool | Microsoft Learn — Exchange Online PowerShell documentation | October 2026 |
-| `Get-MessageTraceV2` requires the Exchange Online PowerShell V3 module version 3.7.0 or later; `-ResultSize` defaults to 1,000 (maximum 5,000) and older records are reached with `-StartingRecipientAddress` | Microsoft Learn — Exchange Online PowerShell documentation | October 20, 2026 |
+| The current message-trace tool is `Get-MessageTraceV2`, replacing the legacy `Get-MessageTrace` (the book no longer states a deprecation date for the legacy cmdlets, which could not be verified on a primary page) | Microsoft Learn — Exchange Online PowerShell documentation | December 25, 2026 |
+| `Get-MessageTraceV2` searches up to 90 days of transport data, in windows of at most 10 days per query; `-ResultSize` defaults to 1,000 (maximum 5,000) and older records are reached with `-StartingRecipientAddress` (no minimum module version is stated, for the same reason as above) | Microsoft Learn — Exchange Online PowerShell documentation | December 25, 2026 |
 | Exchange Online DNS: MX target pattern, SPF include `spf.protection.outlook.com`, and two DKIM CNAME selectors; current DKIM CNAME targets follow the form `selector1-<domain>._domainkey.<InitialDomainPrefix>.<DynamicPartitionCharacter>-v1.dkim.mail.microsoft` (the older `…_domainkey.<tenant>.onmicrosoft.com` form applies only to existing and initial domains) — always copy the exact values from the Defender portal or `Get-DkimSigningConfig` | Microsoft Learn — Exchange Online documentation | December 14, 2026 |
 | Group-based licensing does not process nested groups; licensing error states include CountViolation, MutuallyExclusiveViolation, DependencyViolation, ProhibitedInUsageLocationViolation, and UniquenessViolation | Microsoft Learn — Microsoft Entra group-based licensing documentation | October 2026 |
 | The `memberOf` dynamic-rule operator was a preview feature; its preview ended November 3, 2026, and dynamic groups, dynamic administrative units, and entitlement policies still using it no longer update — membership stays at its last known state, and auto-assignment policies are quarantined until the operator is removed (Message Center MC1448379); MemberOf Next (preview) is the migration path for dynamic groups and administrative units — same rule syntax, twice-daily processing, requires Entra ID Governance with Standard priority | Microsoft Learn / Message Center — Microsoft Entra ID | November 2026 |
@@ -42,7 +42,7 @@ Before publication, this book was audited in multiple passes against Microsoft's
 | The original Purview DSPM for AI experience is now labelled DSPM for AI (classic), alongside a newer Data Security Posture Management experience; one-click policy names are unchanged | Microsoft Learn — Microsoft Purview DSPM documentation | November 2026 |
 | Advanced hunting data is queryable for about 30 days by default; since November 15, 2026, eligible ISOC licences (Microsoft Defender Suite, Microsoft 365 E5, Microsoft 365 E7) include up to 90 days of retention for supported Defender data, extendable to 180 days | Microsoft Learn — Defender XDR advanced hunting / ISOC retention | November 2026 |
 | Entitlement-management access packages extend to agent identities and service principals (security group memberships, OAuth API permissions, Entra roles; requested by the agent identity, its sponsor, or direct admin assignment; time-bound) | Microsoft Learn — Entra Agent ID / ID Governance | November 2026 |
-| Copilot Studio agent accounts are in Frontier preview; in this preview an agent account keeps one memory shared across all the people it works with, with no user opt-out, and shared memories are deleted after 28 days without interaction | Microsoft Learn — Copilot Studio agent accounts FAQ | November 2026 |
+| Copilot Studio agent accounts are in Frontier preview; in this preview an agent account keeps one memory shared across all the people it works with, with no user opt-out; verify the current shared-memory retention period in the FAQ before relying on a fixed day count | Microsoft Learn — Copilot Studio agent accounts FAQ | November 2026 |
 | Work IQ is generally available (since June 2026); its MCP policy governance is tenant-level (on/off) in the initial release; the MCP firewall in Entra Global Secure Access is in preview and inspects remote MCP servers only | Microsoft Learn — Work IQ / Global Secure Access | November 2026 |
 | Microsoft-provided SMS and voice authentication retires starting February 1, 2027 for all users except Global Administrators and external users (internal guests in scope for February 1), and on July 1, 2027 for Global Administrators and external users; a user whose only MFA method is SMS or voice is then blocked at sign-in until they register a passkey (no opt-out); the retirement also applies to SSPR, with a tenant-specific 50-day grace period after the sign-in retirement date reaches the tenant | Microsoft Learn — Microsoft Entra authentication documentation | December 14, 2026 |
 | Since December 1, 2026, Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription; the experiences each user gets still depend on the Microsoft 365 apps and services they are licensed for | Microsoft Learn — Microsoft 365 Copilot licensing documentation | December 14, 2026 |
@@ -56,20 +56,61 @@ Before publication, this book was audited in multiple passes against Microsoft's
 | The Microsoft 365 Business family is capped at 300 provisioned seats in total across the Business family of plans (a tenant limit), not 300 per plan | Microsoft Learn — Microsoft 365 Business plans documentation | December 14, 2026 |
 | PIM custom extensions are in preview and require Microsoft Entra ID Governance / Entra Suite, not Entra ID P2 alone | Microsoft Learn — Microsoft Entra Privileged Identity Management documentation | December 14, 2026 |
 | Microsoft Perception was announced as generally available at Ignite 2026, but Microsoft Learn still documents it as a limited public preview | Microsoft Learn — Microsoft Perception documentation | December 14, 2026 |
-| Customer Lockbox is included with Microsoft 365 or Office 365 E5 (G5 for government) and available to other plans with an Information Protection and Compliance or Advanced Compliance add-on; unapproved requests expire after 12 hours and all engineer actions are audit-logged | Microsoft Learn — Customer Lockbox requests | December 14, 2026 |
+| Customer Lockbox is included with Microsoft 365 or Office 365 E5 (G5 for government) and available as a separate subscription with any Enterprise plan; unapproved requests expire after 12 hours and all engineer actions are audit-logged | Microsoft Learn — Customer Lockbox requests | December 25, 2026 |
 | Cross-tenant mailbox migration requires a per-user, one-time Cross-Tenant User Data Migration license (assignable on source or target, also covers OneDrive); mailboxes on any hold are blocked and only user-visible content moves | Microsoft Learn — Cross-tenant mailbox migration | December 14, 2026 |
 | Microsoft Sentinel is generally available in the Microsoft Defender portal alongside Defender XDR (unified incidents and advanced hunting); the Azure portal experience is supported only until March 31, 2027 | Microsoft Learn — Microsoft Sentinel in the Microsoft Defender portal | December 14, 2026 |
-| Microsoft 365 E7 (generally available May 1, 2026) bundles E5 + Microsoft 365 Copilot + Microsoft Entra Suite + Agent 365 in one per-user license, listed at USD $99/user/month on an annual commitment | Microsoft E7 announcement and licensing pages | December 14, 2026 |
+| Microsoft 365 E7 (generally available May 1, 2026) bundles E5 + Microsoft 365 Copilot + Microsoft Entra Suite + Agent 365 in one per-user license, announced at launch at USD $99/user/month on an annual commitment (pricing is not stated on Microsoft Learn) | Microsoft E7 announcement and licensing pages | December 25, 2026 |
 | Managed Environments: all active usage needs premium coverage (per-user license or per-app/per-flow capacity; per-app pay-as-you-go covers apps only); unlicensed users blocked from February 2027 | Microsoft Learn, managed-environment licensing | December 14, 2026 |
-| Cowork access is granted and governed by usage-based-billing spending policies (Copilot > Cost Management > Configuration) | Microsoft Learn, usage-based billing | December 14, 2026 |
+| Cowork access is granted and governed by usage-based-billing spending policies (Copilot → Cost Management → Configuration) | Microsoft Learn, usage-based billing | December 14, 2026 |
 | AB-650 expansion: Chapter 16 now covers Copilot Search, connectors, third-party AI providers, tenant Copilot settings, agent registry operations, and AI cost/usage monitoring; AB-650-weighted mock exam added | Microsoft Learn AB-650 study guide, verified December 14, 2026 | December 14, 2026 |
 
-**Standing caution:** Microsoft 365 changes weekly. Defaults, portal layouts, and even exam outlines above were accurate against Microsoft documentation at the time of the audit (most recently re-checked December 14, 2026). Before applying any procedure in production, re-verify it in Microsoft Learn and prove it in a test tenant.
+**Standing caution:** Microsoft 365 changes weekly. Defaults, portal layouts, and even exam outlines above were accurate against Microsoft documentation at the time of the audit (most recently re-checked December 25, 2026). Before applying any procedure in production, re-verify it in Microsoft Learn and prove it in a test tenant.
 
 ## 2026-12-24 — External audit triage (ChatGPT, Meta AI, Mistral Vibe on v17)
 
 - AB-650 coverage additions: Copilot in Teams meetings, SharePoint Search/SAM readiness, Entra contacts, Microsoft 365 Backup procedure, Cowork administration, authentication strengths, new Outlook.
 - Mock exams: Mock 2 options reshuffled (predictable key pattern broken), Mock 1 late answers balanced, AB-650 mock Q2/Q17/Q22 differentiated from Mock 1. All 150 keys re-verified.
-- Glossary expanded 46 → 101 terms; index curated.
+- Glossary expanded 46 → 101 terms (106 after the December 25 rounds, below); index curated.
 - Companion mock AB-650 resynchronized with the book.
 
+## 2026-12-25 — Audit rounds 1–3 (facts, commands/mocks, editorial/companion/publication)
+
+Facts corrected or qualified in the book on December 25, 2026, each re-checked
+against Microsoft Learn; this companion was resynchronized to the corrected
+text the same day (mock AB-650, labs, practice questions, scenarios, and the
+PowerShell script). Errata remains empty until publication, by design.
+
+- **Quarantine retention:** 15 days for the default anti-spam policy and
+  custom anti-spam policies (portal or PowerShell, configurable 1–30 days);
+  30 days for the Standard and Strict presets; malware fixed at 30 days. (An
+  earlier portal/PowerShell divergence claim was withdrawn — that divergence
+  concerns the phishing action, not retention.)
+- **Copilot in Teams meetings:** the `-Copilot` meeting-policy values are
+  organizer defaults, not hard blocks; the organizer can change the setting
+  per meeting.
+- **Group-based licensing** is assigned in the Microsoft 365 admin center
+  (**Billing → Licenses**); Entra portal paths were harmonized
+  (**Entra ID → …**, ID Protection, ID Governance, Admin units,
+  **Entra ID → Custom Branding**).
+- **OneDrive for unlicensed users:** read-only after 60 days, archived at
+  93 days, on a cumulative 365-day clock from July 1, 2026 (EDU/GCC/DoD
+  excepted); eDiscovery access until day 275.
+- **eDiscovery:** the classic experiences and Export tool were retired
+  August 31, 2025; Content Search lives in the single *Content search* case,
+  without custodians.
+- **Customer Lockbox:** included with E5 (G5) or as a separate subscription
+  with any Enterprise plan (older add-on names withdrawn).
+- **Glossary:** 106 entries. **Mocks:** answer-length cue remediated in all
+  three mocks and in this repository's practice set (keys no longer
+  systematically the longest option); duplicate questions replaced, including
+  AB-650 Q4 (Entra contacts).
+- **Commands:** Graph boolean parameters corrected to the `:$true` form;
+  `New-MgContact` and the `DefenderCloudAppSecurity` module (which do not
+  exist) removed; phone-number assignment modernized
+  (`-TelephoneNumber` / `-NumberType`); quarantine cmdlets
+  (`Get-QuarantineMessage`, `Release-QuarantineMessage`) added to Appendix A
+  and to `powershell/appendix-a.ps1`.
+- **Qualified, not asserted:** where a primary Microsoft page could not be
+  found (for example a legacy message-trace deprecation date or a minimum
+  module version), the book and this companion now say so instead of stating
+  the figure as verified.

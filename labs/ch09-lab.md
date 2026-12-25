@@ -1,5 +1,5 @@
 # Chapter 9 — Protecting Email and Collaboration with Microsoft Defender for Office 365
-## Hands-on Lab: Strict preset, custom anti-phishing policy, false-positive workflow
+## Hands-on Lab: Strict preset pilot, targeted anti-phishing, and false positives
 
 **Scenario:** You are the messaging security administrator for Contoso. A recent BEC attempt targeted the finance department using a lookalike domain. You will strengthen protection for a pilot group, build a targeted policy, and practice the false-positive workflow.
 

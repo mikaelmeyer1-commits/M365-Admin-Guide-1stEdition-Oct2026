@@ -1,5 +1,5 @@
 # Chapter 7 — SharePoint Online and OneDrive Administration
-## Hands-on Lab: Communication site, per-site sharing lockdown, OneDrive retention
+## Hands-on Lab: Intranet site, Finance sharing lockdown, and OneDrive retention
 
 **Scenario:** Contoso needs an intranet news site, must lock down external sharing on the Finance site, and wants deleted-user OneDrive content kept for a full year.
 

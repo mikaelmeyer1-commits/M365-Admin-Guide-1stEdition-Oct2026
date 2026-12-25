@@ -2,7 +2,7 @@
 
 **Book:** *Microsoft 365 Administration — The Complete Study Guide*, First Edition (December 2026), by Mikaël Meyer, BBA, MSc.
 
-These 30 multiple-choice questions were written fresh for this companion repository. They are **not** the book's 160 review questions and **not** either mock exam. They were inspired by Microsoft Learn documentation and the MS-102 study guide objectives, and each targets a misconception that working administrators commonly bring to the exam. They are not official Microsoft questions, and no actual certification exam content is reproduced.
+These 30 multiple-choice questions were written fresh for this companion repository. They are **not** the book's 160 review questions and **not** any of the book's three mock exams. They were inspired by Microsoft Learn documentation and the AB-650 study guide objectives (the administration core also maps to the retired MS-102 domains), and each targets a misconception that working administrators commonly bring to the exam. They are not official Microsoft questions, and no actual certification exam content is reproduced.
 
 Attempt every question before scrolling: all answers, with explanations, are collected in the Answer Key at the end of this file.
 
@@ -19,24 +19,24 @@ D. The group stops updating and keeps its last known membership
 
 **2.** You need to assign a license to a user with the Microsoft Graph PowerShell SDK. Which cmdlet and parameters do you use?
 
-A. `Set-MsolUserLicense -AddLicenses <skuId>`
-B. `Assign-MgUserLicense -UserId <id> -SkuId <skuId>`
+A. `Set-MsolUserLicense -UserPrincipalName adele@contoso.com -AddLicenses "contoso:ENTERPRISEPACK"`
+B. `Assign-MgUserLicense -UserId <id> -SkuId <skuId> -AssignmentState Enabled -ErrorAction Stop`
 C. `Set-MgUserLicense -UserId <id> -AddLicenses @(@{ SkuId = "<skuId>" }) -RemoveLicenses @()`
-D. `New-MgUserLicenseAssignment -UserId <id> -SkuId <skuId>`
+D. `New-MgUserLicenseAssignment -UserId <id> -SkuId <skuId> -DisabledPlans @() -Confirm:$false`
 
 **3.** A shared mailbox holds 45 GB of mail. Sign-in on its account is blocked. What licensing does it need?
 
 A. No license — a shared mailbox under 50 GB with sign-in blocked requires none
-B. A Microsoft 365 Business Standard license for the mailbox account
-C. An Exchange Online Plan 2 license, because it is over 25 GB
-D. A free Exchange Online Archiving license
+B. A Microsoft 365 Business Standard license assigned to the shared mailbox account itself
+C. An Exchange Online Plan 2 license, because the mailbox is over the 25 GB threshold
+D. A free Exchange Online Archiving license assigned to the shared mailbox account
 
 **4.** You assign a license to a new user and receive the error state **ProhibitedInUsageLocationViolation**. What is the most likely cause, and the fix?
 
-A. The tenant has run out of licenses; buy more seats
-B. The user's usage location is not set; set it (for example, `Update-MgUser -UserId <id> -UsageLocation "CA"`), then assign again
-C. The user belongs to a nested group; flatten the group first
-D. The license was assigned directly instead of through a group; direct assignment is not supported
+A. The tenant has run out of available license seats; purchase additional seats and retry
+B. The usage location is missing; set it (`Update-MgUser -UsageLocation "CA"`), then assign again
+C. The user belongs to a nested group; flatten the group membership first, then assign again
+D. The license was assigned directly to the user instead of through a group; direct assignment is not supported for this SKU
 
 **5.** Licenses are assigned to a security group that contains a second, nested security group. What happens to the members of the nested group?
 
@@ -61,26 +61,26 @@ D. `AZUREADSSOACC`
 
 ## Domain 2 — Exchange Online
 
-**8.** `Get-MessageTraceV2` is not available in your session. What is the prerequisite you most likely missed?
+**8.** You need message-trace results from 60 days ago. How do you query that far back with `Get-MessageTraceV2`?
 
-A. You must connect with `Connect-IPPSSession` instead of `Connect-ExchangeOnline`
-B. The Exchange Online PowerShell V3 module must be version 3.7.0 or later
-C. Message trace requires the Microsoft Graph PowerShell SDK
-D. You need the legacy `Get-MessageTrace` cmdlet enabled by your tenant admin
+A. Run one query with `-StartDate` 60 days back — a single V2 query can span the full 90-day history
+B. Query in windows of at most 10 days; V2 covers up to 90 days of history in 10-day slices
+C. Switch to the legacy `Get-MessageTrace`, which searches 90 days in a single unrestricted query
+D. It cannot be done — message trace only reaches back 30 days, whatever window you query in
 
 **9.** A `Get-MessageTraceV2` query returns the maximum page of results and you still haven't found the message you need. What do you do?
 
 A. Raise `-ResultSize` up to 5,000, then page further back using `-StartingRecipientAddress` taken from the last returned record
-B. Re-run with `-ResultSize Unlimited`
-C. Switch to `Get-MessageTrace`, which has no result limit
-D. Narrow the window to the last 10 days — older mail cannot be traced
+B. Re-run the same query with `-ResultSize Unlimited` to return every matching record at once
+C. Switch to the legacy `Get-MessageTrace` cmdlet, which returns results without any page limit
+D. Narrow the search window to the last 10 days — mail older than that cannot be traced at all
 
 **10.** DKIM signing for a custom domain will not enable in the Defender portal. You published the `selector1` CNAME record yesterday. What's missing?
 
-A. A second MX record for the DKIM subdomain
+A. A second MX record published for the DKIM signing subdomain in your public DNS zone
 B. The `selector2` CNAME record — DKIM uses two selectors, and both must be published
-C. An SPF TXT record that includes the DKIM key
-D. A DMARC record with `p=reject` — DKIM cannot be enabled before DMARC enforcement
+C. An SPF TXT record that includes the DKIM public key alongside your sending hosts
+D. A DMARC record set to `p=reject` — DKIM signing cannot be enabled before DMARC enforcement
 
 **11.** An employee has left. You need their mailbox to keep receiving mail for the team without consuming a license. Which command is correct?
 
@@ -93,10 +93,10 @@ D. `New-Mailbox -Shared -Identity leaver@contoso.com`
 
 **12.** Tenant-level sharing is set to **New and existing guests**. The Finance site collection is set to `SharingCapability = Disabled`. A user tries to share a Finance file externally. What happens?
 
-A. The share is blocked — a site can always be made *more* restrictive than the tenant setting
-B. The share succeeds but the guest gets view-only access
-C. The share succeeds — the tenant setting is the ceiling and cannot be undercut per site
-D. The share succeeds after an admin approval prompt
+A. The share is blocked — a site can be *more* restrictive than the tenant
+B. The share succeeds, but the external guest receives view-only access to the file
+C. The share succeeds — the tenant-level setting is the ceiling and cannot be undercut by a per-site setting
+D. The share succeeds after a site administrator approves the external sharing request
 
 **13.** A user is deleted today. For how long is their OneDrive retained under the default setting, and what is the maximum configurable retention?
 
@@ -115,9 +115,9 @@ D. Channels are unlimited; only private channels are capped
 **15.** You've enabled shared channels and allowed B2B direct connect outbound to a partner tenant. External users from that tenant still can't be added. Why?
 
 A. The partner tenant must also allow **inbound** B2B direct connect from your tenant
-B. Shared channels don't support external users
-C. The partner users need Microsoft 365 licenses in your tenant
-D. You must wait for the next Connect Sync cycle
+B. Shared channels do not support adding external users from another tenant at all
+C. The partner users each need a Microsoft 365 license assigned in your tenant first
+D. You must wait for the next Entra Connect Sync delta cycle to provision the guests
 
 ## Domain 4 — Defender XDR and Defender for Office 365
 
@@ -130,10 +130,10 @@ D. Redirect to the admin mailbox
 
 **17.** Your custom anti-phishing policy for executives "isn't working" — their mail is still being handled more strictly than your policy specifies. The executives are also covered by the Strict preset. What explains this?
 
-A. Custom policies are ignored for users with administrative roles
-B. The policy priority number is too high; renumber it to 0
+A. Custom anti-phishing policies are ignored for users who hold administrative directory roles
+B. The custom policy priority number is too high; renumber it to 0 so it evaluates first
 C. Preset policies take precedence: Strict preset → Standard preset → evaluation policies → custom policies → built-in defaults
-D. The policy needs up to 7 days to replicate, like a retention policy
+D. The custom policy needs up to seven days to replicate through the service, like a retention policy
 
 **18.** In the Strict preset, at what bulk complaint level (BCL) does mail start being treated as bulk/spam?
 
@@ -144,33 +144,33 @@ D. 5
 
 **19.** You're closing a high-severity incident that turned out to be your own red team's scheduled exercise. Which classification do you apply?
 
-A. True positive — with comments
-B. Benign positive
+A. True positive — malicious activity confirmed, closed with analyst comments
+B. Benign positive — activity confirmed as expected and previously authorized
 C. Informational, expected activity
-D. False positive — expected
+D. False positive — expected activity with no security impact on the tenant
 
 **20.** A compliance search purge is removing far fewer items than the search found. Why?
 
 A. A purge action removes at most 10 items per mailbox per run — you repeat it as needed
-B. Purge only deletes items newer than 30 days
-C. Purge requires Audit Premium on every target mailbox
-D. Purged items are only soft-deleted once per 24 hours
+B. A purge action only deletes items that are newer than 30 days in each mailbox
+C. A purge action requires an Audit (Premium) license on every target mailbox it touches
+D. Purged items are soft-deleted in batches that run only once every 24 hours per mailbox
 
 ## Domain 5 — Microsoft Purview
 
 **21.** How long does Purview Audit (Standard) retain audit logs?
 
-A. 90 days
+A. 90 days by default
 B. 180 days
-C. 1 year
-D. 30 days
+C. 1 year by default
+D. 30 days by default
 
 **22.** Legal asks for 10-year audit log retention for one executive whose mailbox generated the records. What does that require?
 
-A. Microsoft 365 E5 alone — 10 years is an E5 default
-B. Audit (Premium) retention policies set to 10 years; no additional license
+A. Microsoft 365 E5 alone — ten-year audit retention is already an E5 default
+B. Audit (Premium) retention policies configured for 10 years, with no additional license
 C. The 10-Year Audit Log Retention add-on license, in addition to E5, assigned to the user who generated the record
-D. A retention label applied to the audit log itself
+D. A retention label with a ten-year duration applied directly to the audit log itself
 
 **23.** You are seeding a trainable classifier. What is the minimum seed content Microsoft requires?
 
@@ -181,33 +181,33 @@ D. 500 positive samples; negatives are optional
 
 **24.** You've built a new DLP policy that blocks credit card numbers externally. What is the correct way to roll it out?
 
-A. Enable it immediately — DLP rules are retroactive and safe
+A. Enable it immediately tenant-wide — DLP rules are retroactive and safe to enforce at once
 B. Run it in simulation mode (test mode) with policy tips, review the matches in Activity explorer, then turn it on
-C. Enable it for one mailbox only — DLP supports per-mailbox scoping first
-D. Turn it on but disable incident reports until Legal approves
+C. Enable it for a single pilot mailbox only — DLP policies support per-mailbox scoping first
+D. Turn it on in enforce mode but disable incident reports until Legal approves the policy
 
 **25.** Finance wants a rule that keeps items for 7 years and then deletes them. Which command fragment is correct?
 
-A. `New-RetentionComplianceRule -RetentionDuration 2555 -RetentionAction DeleteAndAllowRecovery`
+A. `New-RetentionComplianceRule -Name "Finance-7y" -RetentionDuration 2555 -RetentionAction DeleteAndAllowRecovery -Confirm:$false`
 B. `New-RetentionComplianceRule -RetentionDuration 2555 -RetentionComplianceAction KeepAndDelete`
-C. `New-RetentionPolicy -RetentionDays 2555 -Action KeepAndDelete`
-D. `Set-ComplianceTag -RetentionDuration 2555 -RetentionAction KeepAndDelete`
+C. `New-RetentionPolicy -Name "Finance-7y" -RetentionDays 2555 -Action KeepAndDelete -Enabled $true`
+D. `Set-ComplianceTag -Identity "Finance-7y" -RetentionDuration 2555 -RetentionAction KeepAndDelete -Confirm:$false`
 
 ## Domain 6 — Intune
 
 **26.** A device is enrolled in Intune but has **no** compliance policy assigned. What is its compliance state under the tenant-wide default?
 
 A. Noncompliant — devices are guilty until a policy proves them compliant
-B. Grace period — it has 30 days to receive a policy
-C. Unknown — it is excluded from Conditional Access evaluation
+B. Grace period — it has 30 days to receive an assigned compliance policy
+C. Unknown — it is excluded from Conditional Access evaluation until a policy applies
 D. Compliant — unless an administrator has changed the tenant-wide default
 
 **27.** You add an action for noncompliance and choose **Add device to retire list**. What actually happens?
 
 A. Nothing automatic — retirement is never automatic; the device is placed on a list for an administrator to act on
-B. The device is factory-reset at the next check-in
-C. The device is immediately unenrolled and its company data is wiped
-D. The user is locked out until they call the help desk
+B. The device is factory-reset automatically at its next Intune check-in cycle
+C. The device is immediately unenrolled and all of its company data is wiped
+D. The user is locked out of Microsoft 365 until they call the help desk to re-enroll
 
 **28.** A departing employee used their personal phone for work mail under Intune app protection. You must remove the company's data and access while leaving their personal photos and apps untouched. Which action?
 
@@ -220,17 +220,17 @@ D. Fresh Start
 
 **29.** After the Copilot rollout, a user asks Copilot about a restructuring plan and gets an accurate summary of an HR document they were never sent. What is the most likely root cause?
 
-A. Copilot indexes content across tenants and leaked the document
-B. Copilot ignores permissions for users with a Copilot license
-C. The document was in the user's mailbox as an attachment, so this is expected and no action is needed
-D. Copilot only surfaces content the user can already access — the HR site was overshared (for example, with "Everyone except external users" or an Anyone link), and the fix is permission remediation, with Restricted Content Discovery as immediate containment
+A. Copilot indexes content across tenants and leaked another organization's document into this tenant
+B. Copilot ignores SharePoint permissions for any user who holds a Microsoft 365 Copilot license
+C. The document must have been in the user's mailbox as an attachment, so this is expected behavior and no action is needed
+D. Copilot surfaces only content the user can access — the HR site was overshared; remediate permissions, with Restricted Content Discovery as containment
 
 **30.** A colleague says: "MS-102 is retiring, but AB-650 is its replacement, so I'll just book that instead — it's the same exam." Which correction is accurate?
 
-A. They're right; AB-650 is MS-102 under a new code
-B. AB-650 (Administering Microsoft 365 and AI Services) is an official, generally available exam, tied to an Associate-level certification for Microsoft 365 and AI services administration — a relevant pathway, but not an identical replacement for MS-102 or the Administrator Expert credential
-C. AB-650 is a fundamentals exam for end users
-D. MS-102 is not retiring; the date was postponed
+A. They are right — AB-650 is simply the retired MS-102 exam reissued under a new exam code
+B. AB-650 is a generally available Associate-level exam for Microsoft 365 and AI services administration — a relevant pathway, not an identical MS-102 replacement
+C. AB-650 is a fundamentals-level exam aimed at end users rather than tenant administrators
+D. MS-102 is not actually retiring — Microsoft postponed the retirement date indefinitely
 
 ---
 
@@ -254,9 +254,9 @@ D. MS-102 is not retiring; the date was postponed
 
 ## Domain 2 — Exchange Online
 
-**8. B.** The V2 message trace cmdlets require the Exchange Online PowerShell V3 module at version 3.7.0 or later. The legacy cmdlets (D) were deprecated September 1, 2025 — the correct move is to update the module, not fall back.
+**8. B.** `Get-MessageTraceV2` searches up to 90 days of transport data, in windows of at most 10 days per query — so 60 days ago is reachable, but only by slicing the range (a single range longer than 10 days returns only a downloadable CSV report). The legacy `Get-MessageTrace` is not the fallback; use the current V2 cmdlet.
 
-**9. A.** `Get-MessageTraceV2` returns 1,000 results by default and at most 5,000 with `-ResultSize`; you page to older results with `-StartingRecipientAddress`, using the last record of the previous page. There is no `Unlimited`, and the legacy cmdlet is deprecated.
+**9. A.** `Get-MessageTraceV2` returns 1,000 results by default and at most 5,000 with `-ResultSize`; you page to older results with `-StartingRecipientAddress`, using the last record of the previous page. There is no `Unlimited`, and the legacy cmdlet is not the fallback — stay on the current V2 cmdlet.
 
 **10. B.** DKIM uses two CNAME selectors (`selector1` and `selector2`) so keys can be rotated without downtime. Publishing only one is the classic reason the "Enable" action fails validation in the Defender portal.
 

@@ -1,5 +1,5 @@
 # Chapter 6 — Exchange Online Administration
-## Hands-on Lab: Shared mailbox, disclaimer, and attachment blocking
+## Hands-on Lab: Shared mailbox, outbound disclaimer, and attachment blocking
 
 **Scenario:** Contoso's support team needs a shared mailbox, and compliance requires a legal disclaimer on all outbound mail plus a block on executable attachments sent to external recipients.
 

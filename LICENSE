@@ -17,8 +17,7 @@
 
 TERMS FOR THIS REPOSITORY
 
-The files in this repository are companion materials provided for readers and
-purchasers of "Microsoft 365 Administration — The Complete Study Guide"
+The files in this repository are companion materials provided publicly for readers of "Microsoft 365 Administration — The Complete Study Guide"
 (First Edition, December 2026) by Mikaël Meyer, BBA, MSc.
 
 - You may read, download, and use these materials for your own study and
@@ -49,4 +48,7 @@ This is an independent study guide and companion repository. It is not
 affiliated with, sponsored by, endorsed by, or approved by Microsoft
 Corporation. Certification names, including Exam MS-102 and Microsoft 365
 Certified: Administrator Expert, are referenced solely to identify the
-credential the book prepares you for.
+retired credential whose skill domains the book covers; the current
+pathway is Exam AB-650 (Administering Microsoft 365 and AI Services),
+tied to the Microsoft 365 Certified: Microsoft 365 and AI Services
+Administrator Associate certification.

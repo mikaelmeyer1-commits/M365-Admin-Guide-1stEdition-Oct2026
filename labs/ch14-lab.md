@@ -1,5 +1,5 @@
 # Chapter 14 — Monitoring, Reporting, and Supporting the Tenant
-## Hands-on Lab: Service health alerts, reports privacy, and a structured support request
+## Hands-on Lab: Service health alerting, reports privacy, and a support request
 
 **Goal:** Configure proactive service health alerting, deliberately change the reports privacy setting with documented approval, and open a properly structured test support request.
 

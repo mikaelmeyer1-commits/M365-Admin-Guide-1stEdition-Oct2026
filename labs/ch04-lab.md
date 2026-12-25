@@ -13,7 +13,7 @@ This lab is a guided planning-and-configuration walkthrough. In a real productio
 ### Part 2: Install and configure Connect Sync
 
 - [ ] Prepare a Windows Server member server (not a domain controller) joined to `corp.contoso.com`
-- [ ] Download **Microsoft Entra Connect Sync** from the Entra admin center (**Identity → Hybrid management → Microsoft Entra Connect**) and start the wizard
+- [ ] Download **Microsoft Entra Connect Sync** from the Entra admin center (**Entra ID → Entra Connect**) and start the wizard
 - [ ] Choose **Customize** setup; select **Password hash synchronization** and check **Enable single sign-on** (Seamless SSO)
 - [ ] Connect to Microsoft Entra ID with a Hybrid Identity Administrator account, then connect the AD forest
 - [ ] On the **Domain and OU filtering** page, select only the Staff and Faculty OUs
