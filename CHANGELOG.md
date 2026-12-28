@@ -114,3 +114,9 @@ PowerShell script). Errata remains empty until publication, by design.
   found (for example a legacy message-trace deprecation date or a minimum
   module version), the book and this companion now say so instead of stating
   the figure as verified.
+
+## December 27, 2026 — ChatGPT continuation audit triage (CONT-01 to CONT-13)
+
+- DKIM first-time sequence corrected (create disabled, publish CNAMEs, then enable and verify); shared-mailbox delegate licensing stated (each delegate needs their own licensed mailbox), including AB-650 mock Q9; SMTP AUTH timeline updated (new tenants after January 2027); Cloud Sync intervals distinguished (password hash sync 2–5 minutes, provisioning 10–20 minutes).
+- PowerShell: license-inventory `LicenseCount` empty-result bug fixed in the book and in `powershell/appendix-a.ps1`; Copilot SKU selection hardened (exact part number, fail unless exactly one match); execution-policy guidance qualified; module-baseline and unattended-automation safety guidance added.
+- Mocks: inflated distractors rewritten in professional exam style across all three mocks (Mock 2 mainly), answer-length index kept at 28–29%, all key letters unchanged; Mock 2 Q49 `New-MgUser` completed as a runnable command.

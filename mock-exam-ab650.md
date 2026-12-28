@@ -24,7 +24,7 @@ A. The domain was verified less than 30 days ago and is still inside its verific
 
 B. Only the Global Administrator who originally added the domain is allowed to remove it
 
-C. Custom domains can only be removed by Microsoft Support after a service request is opened and the tenant's MX records are deleted first
+C. Custom domains can only be removed by Microsoft Support after a service request and deletion of the MX records
 
 D. An object such as a shared mailbox still carries fabrikam.com in a proxy address
 
@@ -54,7 +54,7 @@ A. Usage requires purchasing a separate Microsoft 365 tenant dedicated to AI wor
 
 B. Usage is included free with every Microsoft 365 E3 license once the tenant enables Frontier
 
-C. Usage is billed per mailbox through the Exchange Online pay-as-you-go meter in the billing portal, invoiced monthly in arrears
+C. Usage is billed per mailbox through the Exchange Online pay-as-you-go meter, invoiced monthly in arrears
 
 D. Usage is metered in Copilot Credits, governed by spending policies in Cost Management
 
@@ -82,7 +82,7 @@ D. Restore points are frequent in the trailing 14 days (weekly beyond); billing 
 
 A. The Microsoft 365 roadmap, filtered to networking features in development
 
-B. The SharePoint admin center's site performance report, which ranks branch team sites by page-load time and search latency
+B. The SharePoint admin center's site performance report, ranking team sites by page-load time and search latency
 
 C. The Entra sign-in logs, filtered to failed sign-ins from the branch office
 
@@ -94,7 +94,7 @@ A. The shared mailbox needs its own Microsoft 365 license and a password shared 
 
 B. Each technician needs a separate mailbox, with forwarding rules copying mail to all five
 
-C. No license of its own within size limits; technicians use delegated access with their own credentials
+C. No license of its own within size limits; each technician accesses it through their own licensed mailbox
 
 D. Shared mailboxes can only be created with the retired MSOnline module in PowerShell
 
@@ -530,7 +530,7 @@ D. Attack simulation reports for adoption; Threat Explorer for service health
 
 **8. D** — Service health is the authoritative first stop for Microsoft-side incidents, and network connectivity insights give location-level connectivity quality for Microsoft 365 traffic. The roadmap describes future features, and sign-in logs or site reports do not measure network path quality.
 
-**9. C** — Shared mailboxes do not need their own license within size limits; technicians access them with their own credentials via delegated permissions (Full Access/Send As), and the shared account's direct sign-in remains blocked. Sharing one password among five people is exactly what delegation exists to avoid.
+**9. C** — Shared mailboxes do not need their own license within size limits, but every delegate must have their own licensed Exchange Online mailbox and accesses the shared mailbox through it via delegated permissions (Full Access/Send As); the shared account's direct sign-in remains blocked. Sharing one password among five people is exactly what delegation exists to avoid.
 
 **10. B** — Copilot in Teams meetings is governed through the organizer's Teams meeting policy, so executives' meetings can be excluded while others keep the feature. Turning transcription off alone is no longer sufficient: intelligent recap can generate an AI summary without a saved transcript, so the organizer's meeting policy sets Copilot's default to Off — a default, not a hard block: the organizer can still turn it on per meeting, so a legal hard block needs instruction or license removal on top. Deleting recordings after the fact is not a control, and blocking Teams entirely or deleting transcripts by retention does not match the requirement.
 

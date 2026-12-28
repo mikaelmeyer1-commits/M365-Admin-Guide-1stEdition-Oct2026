@@ -413,20 +413,20 @@ $users = Get-MgUser -All -Property DisplayName, UserPrincipalName, AccountEnable
 # 4. For each user, resolve their license details into a readable list
 $report = foreach ($user in $users) {
     $licenseDetails = Get-MgUserLicenseDetail -UserId $user.Id
-    $licenseNames = foreach ($detail in $licenseDetails) {
+    $licenseNames = @(foreach ($detail in $licenseDetails) {
         if ($skuLookup.ContainsKey($detail.SkuId)) {
             $skuLookup[$detail.SkuId]
         } else {
             $detail.SkuId
         }
-    }
+    })
 
     [PSCustomObject]@{
         DisplayName       = $user.DisplayName
         UserPrincipalName = $user.UserPrincipalName
         AccountEnabled    = $user.AccountEnabled
         UsageLocation     = $user.UsageLocation
-        LicenseCount      = @($licenseNames).Count
+        LicenseCount      = $licenseNames.Count
         Licenses          = ($licenseNames -join "; ")
     }
 }
