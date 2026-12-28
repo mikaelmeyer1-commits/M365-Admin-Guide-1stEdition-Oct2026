@@ -572,7 +572,7 @@ D. Attack simulation reports for adoption; Threat Explorer for service health
 
 **29. A** — Retention labels apply a retention period with disposition review at the end, and retained content cannot be permanently deleted before the period expires. DLP governs sharing, versioning keeps copies but not a governed lifecycle, and manual litigation hold is neither label-driven nor disposition-managed.
 
-**30. B** — Microsoft Purview Data Security Posture Management (DSPM, with the original AI experience remaining as DSPM for AI (classic)) ships one-click policies with recognizable names — DLP detecting sensitive info added to AI sites, insider-risk policies for visiting AI sites and risky AI usage — plus activity visibility into AI interactions. CCS data-access settings govern Copilot reach, not third-party AI-site data loss.
+**30. B** — Microsoft Purview Data Security Posture Management (DSPM, with the original AI experience remaining as DSPM for AI (classic)) ships one-click policies with recognizable names — DLP detecting sensitive info added to AI sites, insider-risk policies for visiting AI sites and risky AI usage — plus activity visibility into AI interactions. Note the classic experiences retire by the end of January 2027; the current DSPM experience carries the capability forward. CCS data-access settings govern Copilot reach, not third-party AI-site data loss.
 
 **31. A** — DSPM for AI runs weekly data assessments against the top 100 SharePoint sites used by Copilot, flagging overshared, frequently accessed, or unlabeled sensitive data — a ready-made remediation backlog before license expansion.
 

@@ -120,3 +120,10 @@ PowerShell script). Errata remains empty until publication, by design.
 - DKIM first-time sequence corrected (create disabled, publish CNAMEs, then enable and verify); shared-mailbox delegate licensing stated (each delegate needs their own licensed mailbox), including AB-650 mock Q9; SMTP AUTH timeline updated (new tenants after January 2027); Cloud Sync intervals distinguished (password hash sync 2–5 minutes, provisioning 10–20 minutes).
 - PowerShell: license-inventory `LicenseCount` empty-result bug fixed in the book and in `powershell/appendix-a.ps1`; Copilot SKU selection hardened (exact part number, fail unless exactly one match); execution-policy guidance qualified; module-baseline and unattended-automation safety guidance added.
 - Mocks: inflated distractors rewritten in professional exam style across all three mocks (Mock 2 mainly), answer-length index kept at 28–29%, all key letters unchanged; Mock 2 Q49 `New-MgUser` completed as a runnable command.
+
+## 2026-12-27 — Meta AI audit triage
+
+- Cloud Sync cadence corrected to the documented 2-minute provisioning cycle (users, groups, password hashes).
+- New Outlook: December 2026 update — classic Outlook supported to at least 2035, automatic March 2027 switch cancelled.
+- DSPM classic / DSPM for AI classic retirement by end of January 2027 added (book chapter 16 and AB-650 mock explanation; companion mock resynchronized).
+- Mock Exam 2 duplicate questions replaced; print inside margin widened to meet KDP minimum for the page count (repagination at next pack build).
