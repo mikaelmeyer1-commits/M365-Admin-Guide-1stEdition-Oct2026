@@ -6,6 +6,10 @@
 
 Before publication, this book was audited in multiple passes against Microsoft's current official documentation on Microsoft Learn, most recently three audit rounds on December 25, 2026 (facts, commands and mocks, then editorial, companion, and publication), following a complete review, three external audits (Mistral Vibe, Meta AI, ChatGPT), and an AB-650 expansion on December 14–24, 2026; errors found were corrected in the text, and statements that could not be verified against a primary source were qualified rather than asserted. The facts below are kept current: when Microsoft changes something, the row is updated in place. This changelog records the facts that were verified, so readers can see what the book's statements rest on. It is a record of work performed, not a guarantee: the documentation, not this book, is the final authority.
 
+## Publication — December 30, 2026
+
+*Microsoft 365 Administration — The Complete Study Guide*, First Edition, was published on Amazon (Kindle, paperback, and hardcover) on December 30, 2026: [https://a.co/d/03ukaUcT](https://a.co/d/03ukaUcT). The errata page is in function from this date; no corrections are known yet.
+
 | Fact | Where verified | Date |
 |---|---|---|
 | MS-102 passing score is 700 out of 1000; appointment window 120 minutes with 100 minutes of exam time | Microsoft Learn — Exam MS-102 page | October 2026 |

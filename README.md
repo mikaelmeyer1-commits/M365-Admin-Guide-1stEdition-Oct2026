@@ -5,7 +5,7 @@
 
 Welcome to the online companion for *Microsoft 365 Administration — The Complete Study Guide*. This repository is the living extension of the book: the same material, reshaped for the screen, plus a few extras that a printed page can't hold.
 
-> **Buy the book:** Amazon listing link will be added at publication.
+> **Buy the book on Amazon:** [https://a.co/d/03ukaUcT](https://a.co/d/03ukaUcT) — Kindle, paperback, and hardcover, published December 30, 2026.
 
 ## About the book
 
@@ -32,7 +32,7 @@ Microsoft retired **Exam MS-102 on November 30, 2026**. The administration skill
 | Path | What it is |
 |---|---|
 | [`README.md`](README.md) | This page |
-| [`errata.md`](errata.md) | Errata — empty until publication; corrections to the published edition will be listed here |
+| [`errata.md`](errata.md) | Errata — active since publication (December 30, 2026); corrections to the published edition are listed here |
 | [`CHANGELOG.md`](CHANGELOG.md) | Facts verified against Microsoft Learn as of December 29, 2026 |
 | [`powershell/appendix-a.ps1`](powershell/appendix-a.ps1) | The full Appendix A PowerShell reference as a commented, runnable script |
 | [`labs/ch01-lab.md`](labs/ch01-lab.md) … [`labs/ch17-lab.md`](labs/ch17-lab.md) | Each chapter's hands-on lab, reformatted as a checklist you can tick off as you go (the Chapter 15 file explains the exam-strategy exception) |
@@ -48,7 +48,7 @@ This companion will be maintained and updated **until one year after publication
 - **Studying chapter by chapter?** Open the matching file in [`labs/`](labs/) and work the checklist in a trial or developer tenant — never in production. Several procedures in the book (Conditional Access, DLP, retention) can lock users out or delete data if misapplied.
 - **Need a command fast?** Search [`powershell/appendix-a.ps1`](powershell/appendix-a.ps1). It keeps the book's exact cmdlets and parameters, organized by the appendix's own sections. Review every command before you run it, and test in a lab tenant first.
 - **Testing yourself?** The questions in [`practice-questions.md`](practice-questions.md) are new — they are not the book's 160 review questions or the mock exams — and the answers sit at the end of the file so you can attempt them honestly first.
-- **Found something out of date?** Microsoft 365 changes weekly. Check [`CHANGELOG.md`](CHANGELOG.md) (and [`errata.md`](errata.md) once the book is published) before you rely on a default value, a limit, or a portal path — and treat Microsoft Learn as the final authority, exactly as the book teaches.
+- **Found something out of date?** Microsoft 365 changes weekly. Check [`CHANGELOG.md`](CHANGELOG.md) (and [`errata.md`](errata.md)) before you rely on a default value, a limit, or a portal path — and treat Microsoft Learn as the final authority, exactly as the book teaches.
 
 ## About the author
 
