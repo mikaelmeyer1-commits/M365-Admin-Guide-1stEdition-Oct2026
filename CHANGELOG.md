@@ -8,7 +8,16 @@ Before publication, this book was audited in multiple passes against Microsoft's
 
 ## Publication — December 30, 2026
 
-*Microsoft 365 Administration — The Complete Study Guide*, First Edition, was published on Amazon (Kindle, paperback, and hardcover) on December 30, 2026: [https://a.co/d/03ukaUcT](https://a.co/d/03ukaUcT). The errata page is in function from this date; no corrections are known yet.
+*Microsoft 365 Administration — The Complete Study Guide*, First Edition, was published on Amazon (Kindle, paperback, and hardcover) on December 30, 2026: [https://a.co/d/03ukaUcT](https://a.co/d/03ukaUcT). The errata page is in function from this date.
+
+## Post-publication notes — December 30, 2026
+
+Cross-checks run while producing the AB-650 spin-off study guide surfaced two clarifications to the published text, now listed in `errata.md` (SMS/voice retirement: eligible-but-not-activated Global Administrators follow February 1, 2027; Built-in protection scope versus Standard/Strict/custom policies). Two further dated facts are recorded here rather than in errata, because the book's statements are not wrong, only overtaken or in need of a planning note:
+
+| Fact | Where verified | Date |
+|---|---|---|
+| SSPR registered-methods enforcement date is stated inconsistently by Microsoft: the Learn page *Prepopulate contact information for self-service password reset* (updated November 5, 2026) says "Starting February 2027, SSPR will only accept explicitly registered authentication methods" — the date printed in Chapter 5 — while Message Center MC1325414, updated December 8, 2026, puts enforcement in March 2027. Earlier schedules (September, then November 2026) no longer apply. Plan against the earlier February 2027 date and confirm in your tenant's Message center | Microsoft Learn — SSPR contact-information page; Message Center MC1325414 | December 30, 2026 |
+| The Purview DLP policy location for Copilot is now named **Microsoft Copilot, Copilot Chat, and Copilot Cowork** (Chapter 11 describes it as DLP for Microsoft 365 Copilot and Copilot Chat); policy updates can take up to four hours to reflect in those experiences, and administrative-unit support for the location is in preview and rolling out | Microsoft Learn — Microsoft Purview DLP for Microsoft 365 Copilot and Cowork | December 30, 2026 |
 
 | Fact | Where verified | Date |
 |---|---|---|

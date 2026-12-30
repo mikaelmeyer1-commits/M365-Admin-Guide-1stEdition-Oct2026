@@ -4,7 +4,15 @@
 
 ## Status
 
-**The book was published on December 30, 2026** ([Amazon](https://a.co/d/03ukaUcT)), and this errata page is now in function. **No corrections are known yet.** From here on, this page lists corrections to the published text — anything that turns out to be wrong, unclear, or misstated — each verified against Microsoft's official documentation, with the source and the date it was checked.
+**The book was published on December 30, 2026** ([Amazon](https://a.co/d/03ukaUcT)), and this errata page is now in function. This page lists corrections to the published text — anything that turns out to be wrong, unclear, or misstated — each verified against Microsoft's official documentation, with the source and the date it was checked.
+
+## Corrections
+
+### December 30, 2026 — two clarifications from the AB-650 spin-off audit
+
+**1. Chapter 5, Authentication methods policy — SMS and voice retirement dates.** The book states that Microsoft-provided SMS and voice delivery is retired starting February 1, 2027 "for all users except Global Administrators and external users," with July 1, 2027 for Global Administrators and external users. That needs one qualifier: the later July 1, 2027 date applies only while the Global Administrator role is **active**. A user who is merely **eligible** for Global Administrator through Privileged Identity Management (including through a role-assignable group) and has not activated the role is treated as a regular user and follows the **February 1, 2027** date. Source: Microsoft Learn, *FAQ for Microsoft-provided SMS and voice retirement* (https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement-faq), checked December 30, 2026.
+
+**2. Chapter 9, Built-in protection policy — scope.** The book states that the Built-in protection preset "applies a baseline level of Safe Links and Safe Attachments protection to all users." More precisely, Built-in protection is assigned to all recipients by default, but it does **not** affect recipients who are included in the **Standard** or **Strict** preset security policies, or in **custom Safe Links or Safe Attachments policies** — those higher-precedence policies govern instead. It also does not apply to recipients explicitly excluded from Built-in protection. Source: Microsoft Learn, *Preset security policies* (https://learn.microsoft.com/en-us/defender-office-365/preset-security-policies), checked December 30, 2026.
 
 Changes that merely overtake the book after publication — a default that moved, a feature that retired, a portal path that changed — are not errata; they are recorded in `CHANGELOG.md`, which already tracks the facts this book's statements were verified against.
 
