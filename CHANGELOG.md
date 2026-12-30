@@ -12,7 +12,7 @@ Before publication, this book was audited in multiple passes against Microsoft's
 
 ## Post-publication notes — December 30, 2026
 
-Cross-checks run while producing the AB-650 spin-off study guide surfaced two clarifications to the published text, now listed in `errata.md` (SMS/voice retirement: eligible-but-not-activated Global Administrators follow February 1, 2027; Built-in protection scope versus Standard/Strict/custom policies). Two further dated facts are recorded here rather than in errata, because the book's statements are not wrong, only overtaken or in need of a planning note:
+Cross-checks run while producing the AB-650 spin-off study guide surfaced three clarifications to the published text, now listed in `errata.md` (SMS/voice retirement: eligible-but-not-activated Global Administrators follow February 1, 2027; Built-in protection scope versus Standard/Strict/custom policies; E5 access to data access governance activity reports). Two further dated facts are recorded here rather than in errata, because the book's statements are not wrong, only overtaken or in need of a planning note:
 
 | Fact | Where verified | Date |
 |---|---|---|
