@@ -33,7 +33,7 @@ Microsoft retired **Exam MS-102 on November 30, 2026**. The administration skill
 |---|---|
 | [`README.md`](README.md) | This page |
 | [`errata.md`](errata.md) | Errata — empty until publication; corrections to the published edition will be listed here |
-| [`CHANGELOG.md`](CHANGELOG.md) | Facts verified against Microsoft Learn as of December 25, 2026 |
+| [`CHANGELOG.md`](CHANGELOG.md) | Facts verified against Microsoft Learn as of December 29, 2026 |
 | [`powershell/appendix-a.ps1`](powershell/appendix-a.ps1) | The full Appendix A PowerShell reference as a commented, runnable script |
 | [`labs/ch01-lab.md`](labs/ch01-lab.md) … [`labs/ch17-lab.md`](labs/ch17-lab.md) | Each chapter's hands-on lab, reformatted as a checklist you can tick off as you go (the Chapter 15 file explains the exam-strategy exception) |
 | [`mock-exam-ab650.md`](mock-exam-ab650.md) | The book's AB-650-weighted mock exam (50 questions, explained key) |

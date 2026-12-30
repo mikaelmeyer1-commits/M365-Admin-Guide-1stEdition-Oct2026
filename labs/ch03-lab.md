@@ -19,8 +19,8 @@ In this lab you will build a small, realistic provisioning pipeline: bulk-create
 
 ### Part 3: Apply group-based licensing
 
-- [ ] Open `SG-Sales-Auto` and select **Licenses → Assignments**
-- [ ] Assign one of your available licenses, expand it, and disable one service plan of your choice (for example, Viva Engage) to prove plan-level control works
+- [ ] In the Microsoft 365 admin center, go to **Billing → Licenses → Assign licenses**, search for `SG-Sales-Auto`, and select the subscription
+- [ ] Expand the license, disable one service plan of your choice (for example, Viva Engage) to prove plan-level control works, and select **Assign licenses**
 - [ ] Save, wait for processing, then open one Sales user's **Licenses** page and confirm the license shows as inherited from the group
 - [ ] Remove one user from Sales by changing their department to `Support` with `Update-MgUser`; after dynamic membership recalculates, confirm the license is removed automatically
 - [ ] Deliberately cause an error: assign a conflicting second license directly to one Sales user, locate the resulting error state (MutuallyExclusiveViolation) on the user's Licenses page, and resolve it by removing the direct assignment

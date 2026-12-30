@@ -14,7 +14,7 @@
 
 - [ ] In the SharePoint admin center, open the data access governance reports; identify the site with the most "Anyone" links, and any site containing sensitive data shared with "Everyone except external users"
 - [ ] Pick one overshared test site. Before you start, confirm the prerequisites: an eligible base subscription, at least one assigned Microsoft 365 Copilot license, and SharePoint Advanced Management capabilities available to the organization. Apply **Restricted Content Discovery** (site → **Settings** → **Restrict content from Microsoft Copilot**). Then verify with a test account that has **no previous access to, ownership of, or recent interaction with** the site's content: organization-wide search and a Copilot prompt should no longer surface it — allowing for index propagation, which is not immediate and can take days on large sites, so a result that still appears right after enabling RCD does not prove the setting failed. Separately, confirm that a user who already has permission can still open the content directly by URL: RCD limits discovery, it does not change permissions or remove content from the search index, and it is a temporary control while you correct the sharing itself. Remove the restriction and confirm the behavior reverts, again allowing for propagation
-- [ ] In the Purview portal, open **Content explorer** and check which sensitive information types exist in your test sites; write down the two sites you would remediate first and why
+- [ ] In the Purview portal, open **Information Protection → Explorers → Data explorer** and check which sensitive information types exist in your test sites; write down the two sites you would remediate first and why
 
 ### Part 3 — Agent governance
 

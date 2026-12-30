@@ -23,11 +23,16 @@
     session for each administrative workload to avoid cmdlet name collisions.
 
  Execution policy note:
- If script execution is blocked on your admin workstation, run this once:
-     Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
- The Microsoft Graph PowerShell SDK and the modern Exchange Online module use
- certificate- and token-based authentication and work on Windows PowerShell 5.1
- and PowerShell 7.
+ If script execution is blocked, inspect the effective settings first with
+ Get-ExecutionPolicy -List. On a personally managed workstation, and only
+ where your organization permits it, Set-ExecutionPolicy -ExecutionPolicy
+ RemoteSigned -Scope CurrentUser is a common setting -- but execution policy
+ is not a security boundary, and Group Policy can override the CurrentUser
+ scope. Never work around an organizational execution-policy requirement;
+ ask your endpoint or security administrators. The Microsoft Graph
+ PowerShell SDK and the modern Exchange Online module use certificate- and
+ token-based authentication and work on Windows PowerShell 5.1 and
+ PowerShell 7.
 ================================================================================
 #>
 
@@ -336,7 +341,7 @@ Get-Label -Identity "Confidential" | Format-List
 Get-LabelPolicy | Select-Object Name, Labels, Mode
 
 # Create a label policy
-New-LabelPolicy -Name "Publish Confidential" -Labels "Confidential" -ExchangeLocation "All" -SharePointLocation "All" -OneDriveLocation "All"
+New-LabelPolicy -Name "Publish Confidential" -Labels "Confidential"
 
 
 # --- DLP ---------------------------------------------------------------------
@@ -460,7 +465,7 @@ Disconnect-MgGraph
 #                                                                       (mailboxes, mail flow, message trace)
 #  Security & Compliance     ExchangeOnlineManagement               Connect-IPPSSession
 #    (Purview)                                                           (labels, DLP, retention, eDiscovery)
-#  SharePoint Online         Microsoft.Online.SharePoint.           Connect-SPOService -Url <tenant>-admin.sharepoint.com
+#  SharePoint Online         Microsoft.Online.SharePoint.           Connect-SPOService -Url https://<tenant>-admin.sharepoint.com
 #                             PowerShell                               (sites, tenant sharing, storage)
 #  Microsoft Teams           MicrosoftTeams                         Connect-MicrosoftTeams
 #                                                                       (Teams policies, voice, phone numbers)

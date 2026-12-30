@@ -21,7 +21,7 @@
 - [ ] Sort by **Points to achieve** descending; select a low-user-impact action you can complete in the lab — for example, **Turn on Safe Links for Office 365 Apps and Teams** if not enabled, or **Require MFA for administrative roles** if your lab accounts permit it
 - [ ] Implement the action using its linked configuration guidance (for example, enabling the relevant Safe Links policy setting or Conditional Access policy)
 - [ ] Return to Secure Score and, for any action you cannot implement in the lab, set its status to **Planned** with a note, observing how the projected score changes
-- [ ] After the score recalculates (this can take up to 24 hours; in the lab, simply document it), record the before/after values from the **History** tab for your report
+- [ ] After the score recalculates (this can take 24–48 hours; in the lab, simply document it), record the before/after values from the **History** tab for your report
 
 ### Part C: Onboard a test device via Intune
 

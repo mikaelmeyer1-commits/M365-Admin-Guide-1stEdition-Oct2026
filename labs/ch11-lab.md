@@ -36,8 +36,7 @@
     -EncryptionRightsDefinitions "contoso.com:VIEW,EDIT,PRINT" `
     -ContentType File,Email
 
-  New-LabelPolicy -Name "Publish-Confidential" -Labels "Confidential_Lab" `
-    -ExchangeLocation All -SharePointLocation All -OneDriveLocation All
+  New-LabelPolicy -Name "Publish-Confidential" -Labels "Confidential_Lab"
   ```
   (The exact permission strings depend on your tenant; in production, verify the resulting settings in the portal.)
 

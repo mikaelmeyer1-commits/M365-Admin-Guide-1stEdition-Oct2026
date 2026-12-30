@@ -1,6 +1,6 @@
 # Facts Verified Against Microsoft Learn
 
-*Last full check: December 25, 2026.*
+*Last full check: December 29, 2026.*
 
 **Book:** *Microsoft 365 Administration — The Complete Study Guide*, First Edition (December 2026), by Mikaël Meyer, BBA, MSc.
 
@@ -56,7 +56,7 @@ Before publication, this book was audited in multiple passes against Microsoft's
 | The Microsoft 365 Business family is capped at 300 provisioned seats in total across the Business family of plans (a tenant limit), not 300 per plan | Microsoft Learn — Microsoft 365 Business plans documentation | December 14, 2026 |
 | PIM custom extensions are in preview and require Microsoft Entra ID Governance / Entra Suite, not Entra ID P2 alone | Microsoft Learn — Microsoft Entra Privileged Identity Management documentation | December 14, 2026 |
 | Microsoft Perception was announced as generally available at Ignite 2026, but Microsoft Learn still documents it as a limited public preview | Microsoft Learn — Microsoft Perception documentation | December 14, 2026 |
-| Customer Lockbox is included with Microsoft 365 or Office 365 E5 (G5 for government) and available as a separate subscription with any Enterprise plan; unapproved requests expire after 12 hours and all engineer actions are audit-logged | Microsoft Learn — Customer Lockbox requests | December 25, 2026 |
+| Customer Lockbox is included with Microsoft 365 E5 (and equivalent A5/G5 and Purview Suite licensing), or added to other plans with an Information Protection and Compliance or Advanced Compliance add-on subscription; unapproved requests expire after 12 hours and all engineer actions are audit-logged | Microsoft Learn — Customer Lockbox requests | December 29, 2026 |
 | Cross-tenant mailbox migration requires a per-user, one-time Cross-Tenant User Data Migration license (assignable on source or target, also covers OneDrive); mailboxes on any hold are blocked and only user-visible content moves | Microsoft Learn — Cross-tenant mailbox migration | December 14, 2026 |
 | Microsoft Sentinel is generally available in the Microsoft Defender portal alongside Defender XDR (unified incidents and advanced hunting); the Azure portal experience is supported only until March 31, 2027 | Microsoft Learn — Microsoft Sentinel in the Microsoft Defender portal | December 14, 2026 |
 | Microsoft 365 E7 (generally available May 1, 2026) bundles E5 + Microsoft 365 Copilot + Microsoft Entra Suite + Agent 365 in one per-user license, announced at launch at USD $99/user/month on an annual commitment (pricing is not stated on Microsoft Learn) | Microsoft E7 announcement and licensing pages | December 25, 2026 |
@@ -92,14 +92,17 @@ PowerShell script). Errata remains empty until publication, by design.
   (**Billing → Licenses**); Entra portal paths were harmonized
   (**Entra ID → …**, ID Protection, ID Governance, Admin units,
   **Entra ID → Custom Branding**).
-- **OneDrive for unlicensed users:** read-only after 60 days, archived at
-  93 days, on a cumulative 365-day clock from July 1, 2026 (EDU/GCC/DoD
-  excepted); eDiscovery access until day 275.
+- **OneDrive for unlicensed users:** by default read-only after 60 days,
+  archived at 93 days (Standard storage with pay-as-you-go billing can
+  extend the active period to 93–3,650 days), on a cumulative 365-day
+  clock from July 1, 2026 (EDU/GCC/DoD excepted); eDiscovery access
+  until day 275.
 - **eDiscovery:** the classic experiences and Export tool were retired
   August 31, 2025; Content Search lives in the single *Content search* case,
   without custodians.
-- **Customer Lockbox:** included with E5 (G5) or as a separate subscription
-  with any Enterprise plan (older add-on names withdrawn).
+- **Customer Lockbox:** included with E5 (and equivalent A5/G5 and Purview
+  Suite licensing), or added to other plans with an Information Protection
+  and Compliance or Advanced Compliance add-on subscription.
 - **Glossary:** 106 entries. **Mocks:** answer-length cue remediated in all
   three mocks and in this repository's practice set (keys no longer
   systematically the longest option); duplicate questions replaced, including
@@ -127,3 +130,71 @@ PowerShell script). Errata remains empty until publication, by design.
 - New Outlook: December 2026 update — classic Outlook supported to at least 2035, automatic March 2027 switch cancelled.
 - DSPM classic / DSPM for AI classic retirement by end of January 2027 added (book chapter 16 and AB-650 mock explanation; companion mock resynchronized).
 - Mock Exam 2 duplicate questions replaced; print inside margin widened to meet KDP minimum for the page count (repagination at next pack build).
+
+## 2026-12-29 — Content audit R1 (chapters 0–17, appendices, mocks)
+
+Facts corrected or qualified in the book on December 29, 2026, against
+Microsoft Learn primary pages; this companion was resynchronized locally
+the same day (mock AB-650, labs ch03/ch10/ch11/ch16, scenarios, and the
+PowerShell script). Errata remains empty until publication, by design.
+
+- **Group-based licensing:** assigned in the Microsoft 365 admin center
+  (**Billing → Licenses → Assign licenses**); Groups, License, or User
+  Administrator (or Global Administrator) can perform the assignment.
+- **Copilot Business / PIM:** month-to-month CSP billing is available and,
+  since December 1, 2026, Copilot Business can be purchased without a
+  qualifying base subscription (300-user ceiling unchanged); PIM requires
+  Entra ID P2 or ID Governance licensing.
+- **OneDrive / RCD:** Standard storage (pay-as-you-go billing) can extend
+  the unlicensed-account active period to 93–3,650 days; Restricted
+  Content Discovery requires both SharePoint Advanced Management
+  capabilities and Microsoft 365 Copilot licensing.
+- **Defender:** quarantine and email ZAP are built-in for all cloud
+  mailboxes (Plan 1 adds ZAP for Teams); outbound spam has three actions,
+  defaulting to restriction until the following day (UTC); ASR Warn
+  Unblock requires administrator approval by default since platform
+  4.18.26060 (configurable); Threat Intelligence Insights tab, entity
+  enrichments prerelease; Secure Score recalculation 24–48 hours.
+- **Purview:** Communication Compliance supports Microsoft-provided
+  trainable classifiers only; current label scopes are Files & other data
+  assets, Emails, Meetings, Groups & sites (Meetings does not extend to
+  recordings/transcripts); explorers live under Information Protection →
+  Explorers (Data explorer current, Content explorer classic); DLP for
+  Copilot sensitivity-label condition requires E5 licensing and excluded
+  items may still appear in citations; client-side auto-labeling has no
+  simulation mode. `New-LabelPolicy` examples no longer use the
+  Microsoft-internal `-SharePointLocation`/`-OneDriveLocation` parameters.
+- **Intune / Lockbox:** since July 2026, E3 includes Intune Plan 2, Remote
+  Help, and Advanced Analytics, and E5/E7 also include Endpoint Privilege
+  Management, Microsoft Cloud PKI, and Enterprise Application Management;
+  macOS compliance refresh is about every 8 hours by default; Customer
+  Lockbox licensing as corrected in the table above.
+- **Qualified, not asserted:** DSPM classic retirement timing (announced
+  end of January 2027 — verify in Message center), Copilot Business
+  billing terms by channel, Teams guest/external-access and group-
+  expiration label locations, incident-ID formats and PIR timing, Priva
+  packaging, and MailItemsAccessed generation/retention in the tenant.
+
+## 2026-12-29 — Content audit R2 (cold re-audit: coherence, keys, crosswalk)
+
+- **Company branding** (AB-650 tenant objective, tested in the AB-650 mock
+  Q1) is now taught in book Chapter 2 — Microsoft Entra admin center →
+  Entra ID → Custom Branding, Organizational Branding Administrator role,
+  qualifying license — and added to the glossary (107 entries).
+- **AB-650 crosswalk** (book Chapter 16) re-checked bullet by bullet
+  against the published study guide: branding, SharePoint sites and
+  permissions, Teams channels/owners/members and meeting transcription,
+  tenant-setting sub-bullets, agent owners/sponsors, and Agent 365
+  compliance gaps are now named explicitly; network connectivity insights
+  are mapped to Chapter 14 instead of being classed beyond the outline.
+- **Review-question answer-length cue** remediated: the correct option was
+  the longest in 74 of 160 chapter review questions (46.2%); after
+  distractor/key rebalancing it is 50 of 160 (31.2%), in line with the
+  mocks (45 of 146 four-option items, 30.8%). No key letter changed.
+- **Glossary coherence:** Restricted Content Discovery and SharePoint
+  Advanced Management now state the double SAM + Copilot-licensing
+  requirement; the sensitivity-label entry names the four current scopes.
+- **This repository:** README verification date corrected to
+  December 29, 2026; the PowerShell script's execution-policy note now
+  matches the book (inspect first, organizational permission, never work
+  around a requirement). Errata remains empty until publication.
