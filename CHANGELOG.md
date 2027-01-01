@@ -4,6 +4,10 @@
 
 **Book:** *Microsoft 365 Administration — The Complete Study Guide*, First Edition (December 2026), by Mikaël Meyer, BBA, MSc.
 
+## 2026-12-31 — D2.15 investigation deepenings (AB-650 audit)
+
+- Real-time detections views are Malware/Phish/Content malware only (no All email/Campaigns/URL clicks); Plan 1 Take action is submit + allow/block, Move or delete is Plan 2 requiring Search and Purge (default Data Investigator/Organization Management); selection narrows at 101–200,000, batches of 50,000 or fewer advised; Go hunt Threat Explorer only; 30-day Explorer/hunting lookback; AIR not triggered if default alert policy disabled/replaced by custom; campaign Inboxed/Clicked/Click rate/Visited definitions; Content malware view qualification; built-in Teams URL warnings all licenses to 48h post-delivery; ZAP Teams external unsupported, recipient exclusions OR logic, admin-managed no notifications; remove internal users only with named roles. Checked Microsoft Learn 2026-12-31.
+
 Before publication, this book was audited in multiple passes against Microsoft's current official documentation on Microsoft Learn, most recently three audit rounds on December 25, 2026 (facts, commands and mocks, then editorial, companion, and publication), following a complete review, three external audits (Mistral Vibe, Meta AI, ChatGPT), and an AB-650 expansion on December 14–24, 2026; errors found were corrected in the text, and statements that could not be verified against a primary source were qualified rather than asserted. The facts below are kept current: when Microsoft changes something, the row is updated in place. This changelog records the facts that were verified, so readers can see what the book's statements rest on. It is a record of work performed, not a guarantee: the documentation, not this book, is the final authority.
 
 ## Publication — December 30, 2026
