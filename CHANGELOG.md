@@ -4,6 +4,10 @@
 
 **Book:** *Microsoft 365 Administration — The Complete Study Guide*, First Edition (December 2026), by Mikaël Meyer, BBA, MSc.
 
+## 2026-12-31 — D2.17 DLP deepenings (AB-650 audit)
+
+- Teams DLP location evaluates message text only: chat files are OneDrive content and channel files are SharePoint content, covered through those locations (Chapter 11 licensing note already states the E3/E5 split correctly). Content definition narrows by location — sensitivity labels do not work in Teams messages, retention labels only in SharePoint/OneDrive among classic locations, and combining SharePoint with Teams collapses definition to SITs only. Four default DLP policies exist in every tenant (Office 365, Teams, devices, Copilot location); simulation results are kept 30 days, SharePoint/OneDrive simulation scans at rest while Exchange/Teams/devices evaluate new activity, and an option auto-turns the policy on if unedited within fifteen days. For Copilot DLP, a labeled file open in Word/Excel/PowerPoint is evaluated at file-open; a label applied mid-session takes effect on next open. Checked Microsoft Learn 2026-12-31.
+
 ## 2026-12-31 — D2.15 investigation deepenings (AB-650 audit)
 
 - Real-time detections views are Malware/Phish/Content malware only (no All email/Campaigns/URL clicks); Plan 1 Take action is submit + allow/block, Move or delete is Plan 2 requiring Search and Purge (default Data Investigator/Organization Management); selection narrows at 101–200,000, batches of 50,000 or fewer advised; Go hunt Threat Explorer only; 30-day Explorer/hunting lookback; AIR not triggered if default alert policy disabled/replaced by custom; campaign Inboxed/Clicked/Click rate/Visited definitions; Content malware view qualification; built-in Teams URL warnings all licenses to 48h post-delivery; ZAP Teams external unsupported, recipient exclusions OR logic, admin-managed no notifications; remove internal users only with named roles. Checked Microsoft Learn 2026-12-31.
