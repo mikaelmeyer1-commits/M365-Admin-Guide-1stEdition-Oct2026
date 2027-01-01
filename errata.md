@@ -50,6 +50,10 @@
 
 **13. Chapter 9, Threat Trackers.** The book describes "featured threats, trending malware families, and saved or popular queries in Threat Explorer, with notifiers that email you when a tracked item changes significantly." The current Threat tracker page has three tabs: **Saved queries** (queries saved in Threat Explorer), **Tracked queries** (saved queries marked Track query, run automatically), and **Trending campaigns** (new threats received in your organization). Read the book's sentence that way; do not rely on featured/notifier behaviour as a current defining feature. Source: Microsoft Learn, *Threat trackers in Microsoft Defender for Office 365 Plan 2*, checked December 31, 2026.
 
+### December 31, 2026 (night) — Restricted Content Discovery is not immediate
+
+**14. Chapter 16, review answer 2.** The answer calls Restricted Content Discovery "the targeted, immediate containment." RCD is the right temporary control, but it is not immediate: Microsoft documents no fixed propagation time, and for a site with more than 500,000 items the update could take more than a week to fully reflect in Search and Copilot. Apply RCD, then verify with a clean test account that discovery has actually stopped before treating containment as complete — as the chapter's own lab already instructs. Source: Microsoft Learn, *Restrict discovery of SharePoint sites and content*, checked December 31, 2026.
+
 Changes that merely overtake the book after publication — a default that moved, a feature that retired, a portal path that changed — are not errata; they are recorded in `CHANGELOG.md`, which already tracks the facts this book's statements were verified against.
 
 ## How to report a possible error
