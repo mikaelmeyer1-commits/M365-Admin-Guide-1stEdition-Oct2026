@@ -54,6 +54,10 @@
 
 **14. Chapter 16, review answer 2.** The answer calls Restricted Content Discovery "the targeted, immediate containment." RCD is the right temporary control, but it is not immediate: Microsoft documents no fixed propagation time, and for a site with more than 500,000 items the update could take more than a week to fully reflect in Search and Copilot. Apply RCD, then verify with a clean test account that discovery has actually stopped before treating containment as complete — as the chapter's own lab already instructs. Source: Microsoft Learn, *Restrict discovery of SharePoint sites and content*, checked December 31, 2026.
 
+### December 31, 2026 (late night) — DSPM default assessment ranks sites by usage, not Copilot use
+
+**15. Chapter 16, Purview DSPM for AI (classic) and the new DSPM.** The book says DSPM "runs weekly data assessments against the top 100 SharePoint sites used by Copilot." The ranking is by **usage**, not by Copilot use: the default data risk assessment automatically runs weekly for the **top 100 SharePoint sites based on usage** in the organization, with a four-day delay before first results. It is a sample, not a sweep — a low-usage site can be overshared and absent from the default assessment, which is what custom assessments are for. Source: Microsoft Learn, *Prevent oversharing with data risk assessments from Microsoft Purview Data Security Posture Management* (https://learn.microsoft.com/en-us/purview/data-security-posture-management-oversharing), checked December 31, 2026.
+
 Changes that merely overtake the book after publication — a default that moved, a feature that retired, a portal path that changed — are not errata; they are recorded in `CHANGELOG.md`, which already tracks the facts this book's statements were verified against.
 
 ## How to report a possible error
